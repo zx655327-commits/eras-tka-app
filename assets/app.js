@@ -444,7 +444,7 @@
     if (autoNextOn() && !pending.length && !stageDone && nextId && NODES[nextId]) { autoAdvance(nextId); return; }
     ov.querySelector('.done-h').textContent = stageDone ? '🎉「' + stageName + '」這一段完成了！' : '✓ 本項完成！';
     ov.querySelector('.done-sub').textContent = pending.length ? '還有一步：' + pending[0].text.replace(/^回答問題：/, '請回答下方問題 ')
-      : stageDone ? '可以先休息一下；下次登入會自動從還沒看的地方接續。' : '您想要：';
+      : stageDone ? '個管師會陪您看完一次；回家後不限時間、不限次數，都可以再複習。' : '您想要：';
     var btns = ov.querySelector('.remind-btns'); btns.innerHTML = '';
     function add(label, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-wide ' + (cls || ''); b.textContent = label; b.onclick = function () { ov.classList.add('hidden'); fn(); }; btns.appendChild(b); }
     if (pending.length) add('👇 先點選下方' + (pending[0].el === 'nodeOptions' ? '選項' : '內容'), '', function () {
@@ -453,7 +453,7 @@
     });
     if (nextId && NODES[nextId]) add((nextId === 'closing' ? '🎉 全部完成，前往結語' : '➡ 繼續下一項：' + NODES[nextId].title), pending.length ? 'btn-demo' : '', function () { goTo(nextId, true, true); });
     add('🔁 再看一次', 'btn-demo', replayCurrent);
-    if (stageDone) add('☕ 先休息，下次再繼續', 'btn-demo', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (stageDone) add('關閉，留在這一頁', 'btn-demo', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     /* 選項：之後自動前往下一項，不再詢問（存在本機，隨時可在此取消） */
     if (!pending.length && nextId) {
       var lab = document.createElement('label'); lab.className = 'auto-next';
