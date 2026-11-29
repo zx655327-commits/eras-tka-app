@@ -512,7 +512,7 @@ window.ERAS_REVISED = {
 })();
 /* 圖卡與影片加上版本號：檔案更新後，避免手機或瀏覽器沿用舊的快取檔案。更新圖檔或影片時請把 ASSET_V 改成新的值 */
 (function () {
-  var ASSET_V = 'r20261129g';
+  var ASSET_V = 'r20261129i';
   Object.keys(window.ERAS_NODES).forEach(function (k) {
     var n = window.ERAS_NODES[k];
     if (n.videos) n.videos = n.videos.map(function (v) { return v.split('?')[0] + '?v=' + ASSET_V; });
