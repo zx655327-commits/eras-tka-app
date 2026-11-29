@@ -1,6 +1,6 @@
 /* ERAS 膝衛教 App：離線快取（自動產生，版本 r20261128za） */
-var CACHE = 'eras-tka-r20261129b';
-var SHELL = ["./", "index.html", "team.html", "manifest.webmanifest", "assets/admin.css", "assets/accounts.js", "assets/admin.js", "assets/apadmin.js", "assets/apais.js", "assets/app.css", "assets/app.js", "assets/ask.js", "assets/care_items.js", "assets/cloud.js", "assets/install.js", "assets/nodes.js", "assets/notices.js", "assets/qadmin.js", "assets/questions.js", "assets/research.js", "assets/sadmin.js", "assets/store.js", "assets/survey.js", "assets/teachback.js", "assets/team.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
+var CACHE = 'eras-tka-r20261129g';
+var SHELL = ["./", "index.html", "team.html", "manifest.webmanifest", "assets/admin.css", "assets/accounts.js", "assets/admin.js", "assets/apadmin.js", "assets/apais.js", "assets/app.css", "assets/app.js", "assets/ask.js", "assets/care_items.js", "assets/cloud.js", "assets/install.js", "assets/narration.js", "assets/nodes.js", "assets/notices.js", "assets/qadmin.js", "assets/questions.js", "assets/research.js", "assets/sadmin.js", "assets/store.js", "assets/survey.js", "assets/teachback.js", "assets/team.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;               // 外部資源（如 QR Code 程式庫）不攔截
-  if (/\.mp4$/i.test(url.pathname)) return;                 // 影片直接連線播放（影片需網路）
+  if (/\.(mp4|mp3)$/i.test(url.pathname)) return;                 // 影片與旁白直接連線播放（iPhone 需要分段回應，不可由快取回覆）
   if (req.mode === 'navigate') {                            // 頁面：先連線取最新版，離線時用快取
     e.respondWith(fetch(req).then(function (res) {
       var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return res;

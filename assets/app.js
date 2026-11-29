@@ -122,7 +122,7 @@
       steps.forEach(function (li, k) { li.classList.toggle('hidden', k !== i); });
       $('onboardPg').textContent = (i + 1) + ' / ' + steps.length;
       $('onboardGo').textContent = i < steps.length - 1 ? '下一步 ▶' : '我知道了，開始看影片 ▶';
-      try { ttsStop(); speak(steps[i].textContent); } catch (e) {}
+      try { speak(steps[i].textContent, true); } catch (e) {}
     }
     ov.classList.remove('hidden'); show();
     $('onboardGo').onclick = function () {
@@ -764,16 +764,24 @@
     }
     return out.length ? out : [{ text: text, off: 0 }];
   }
-  function ttsStop() { ttsSeq++; if ('speechSynthesis' in window) speechSynthesis.cancel(); ttsClear(); }
-  function speak(text) {
-    if (!('speechSynthesis' in window)) return;
-    var busy = speechSynthesis.speaking || speechSynthesis.pending;   // 停止前是否正在念
+  /* 預錄旁白（2026-11-29）：iPhone 開靜音時，網頁「語音合成」沒有聲音，也常被系統擋下；
+     改播預先錄好的 audio/<文字雜湊>.mp3（與影片同屬媒體播放）。文字改過、找不到檔案或載入失敗時，退回手機語音合成。 */
+  var narr = new Audio(), narrTimer = null;
+  narr.preload = 'auto'; narr.setAttribute('playsinline', '');
+  function narrKey(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return 'n' + (h >>> 0).toString(36); }
+  function narrRate() { try { narr.defaultPlaybackRate = narr.playbackRate = state.rate < 1 ? 0.85 : 1; } catch (e) {} }
+  function narrStop() { clearInterval(narrTimer); narrTimer = null; narr.onended = narr.onerror = null; try { narr.pause(); } catch (e) {} }
+  function ttsStop() { ttsSeq++; narrStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); ttsClear(); }
+  /* plain＝使用導覽：只念出來，不改動解說文字框、不影響項目完成判定 */
+  function speak(text, plain) {
+    var busy = ('speechSynthesis' in window) && (speechSynthesis.speaking || speechSynthesis.pending);   // 停止前是否正在念
     ttsStop();
-    ttsRender(text);
+    if (plain) tts.spans = []; else ttsRender(text);
     var seq = ttsSeq, nodeAt = state.id, chunks = ttsChunks(text), idx = 0;
     function zhVoice() { return speechSynthesis.getVoices().filter(function (x) { return /zh[-_]TW/i.test(x.lang); })[0]; } // 語音清單可能稍後才載入，每句再找一次
     function finish() {
       ttsClear();
+      if (plain) return;
       state.speaking = false; $('btnPlay').textContent = '▶ 朗讀';
       if (video.classList.contains('hidden') && nodeAt === state.id) markVideoDone(nodeAt); // 影片無法播放時，聽完朗讀視同看完
       if (nodeAt === state.id) setTimeout(onMediaEnd, 400);                                  // 朗讀結束：完成→完成視窗；未完成→提醒
@@ -782,7 +790,7 @@
       if (seq !== ttsSeq) return;                   // 已停止或換了項目
       if (idx >= chunks.length) { finish(); return; }
       var c = chunks[idx++];
-      var u = new SpeechSynthesisUtterance(c.text);
+      var u = new SpeechSynthesisUtterance(c.text.replace(/ERAS/g, 'E R A S'));
       u.lang = 'zh-TW'; u.rate = state.rate * 0.9; var v = zhVoice(); if (v) u.voice = v;
       u.onstart = function () { if (seq === ttsSeq) ttsEstimate(c.text, state.rate * 0.9, c.off); };
       u.onboundary = function (e) {
@@ -797,20 +805,52 @@
       };
       speechSynthesis.speak(u);
     }
-    state.speaking = true; $('btnPlay').textContent = '■ 停止';
-    /* 手機（尤其 iPhone）只允許「由點按直接觸發」的語音；延遲後才 speak 會被靜音。
-       沒有其他語音在念時立即開始（保留點按的觸發權）；正在念時才稍等，避免 cancel 後立刻 speak 被吞掉。 */
-    if (!busy) next(); else setTimeout(next, 150);
-  }
-  /* 第一次點按畫面時先「解鎖」語音引擎（念一個無聲的空白），之後自動朗讀才不會沒有聲音 */
-  (function unlockSpeech() {
-    if (!('speechSynthesis' in window)) return;
-    var done = false;
-    function unlock() {
-      if (done) return; done = true;
-      try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'zh-TW'; speechSynthesis.speak(u); } catch (e) {}
-      document.removeEventListener('touchend', unlock, true); document.removeEventListener('click', unlock, true);
+    if (!plain) { state.speaking = true; $('btnPlay').textContent = '■ 停止'; }
+    function synth() {                              // 備援：手機語音合成
+      narrStop();
+      if (!('speechSynthesis' in window)) { if (!plain) { state.speaking = false; $('btnPlay').textContent = '▶ 朗讀'; } return; }
+      if (!busy) next(); else setTimeout(next, 150);
     }
+    var key = narrKey(text), marks = (window.ERAS_NARR || {})[key];
+    if (!marks) { synth(); return; }
+    narr.src = 'audio/' + key + '.mp3';
+    narrRate();
+    narr.onended = function () { if (seq === ttsSeq) { narrStop(); finish(); } };
+    narr.onerror = function () { if (seq === ttsSeq) synth(); };
+    tts.exact = true;
+    narrTimer = setInterval(function () {
+      if (seq !== ttsSeq) return;
+      var ms = narr.currentTime * 1000, k = -1;
+      while (k < marks.length - 1 && marks[k + 1][0] <= ms) k++;
+      if (k >= 0 && !plain) ttsMark(marks[k][1], marks[k][2]);
+    }, 100);
+    var pr = narr.play();
+    if (pr && pr.catch) pr.catch(function (e) {
+      if (seq !== ttsSeq || (e && e.name === 'AbortError')) return;
+      if (e && e.name === 'NotAllowedError') {      // 系統不准自動播放：請病人按一下
+        narrStop(); ttsClear();
+        if (!plain) { state.speaking = false; $('btnPlay').textContent = '▶ 按這裡朗讀'; }
+        return;
+      }
+      synth();
+    });
+  }
+  /* 第一次點按畫面時，用一小段無聲音檔「解鎖」播放器，之後換項目自動朗讀才不會被 iPhone 擋下 */
+  (function unlockNarr() {
+    var done = false;
+    function silent() {
+      var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+      [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']].forEach(function (x) { for (var i = 0; i < x[1].length; i++) b[x[0] + i] = x[1].charCodeAt(i); });
+      v.setUint32(4, 36 + n, true); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); v.setUint32(40, n, true);
+      for (var i = 44; i < b.length; i++) b[i] = 128;
+      return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+    }
+    function unlock() {
+      if (done || !narr.paused) return;
+      try { narr.src = silent(); var q = narr.play(); if (q && q.catch) q.catch(function () {}); } catch (e) {}
+    }
+    narr.addEventListener('playing', function () { done = true; document.removeEventListener('touchend', unlock, true); document.removeEventListener('click', unlock, true); });
     document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
   })();
   function stopMedia() {
@@ -837,6 +877,7 @@
     state.rate = state.rate < 1 ? 1.0 : 0.85;
     this.textContent = state.rate < 1 ? '🐇 正常速度' : '🐢 放慢';
     try { video.playbackRate = state.rate; } catch (e) {}
+    narrRate();
     try { localStorage.setItem('eras_rate', String(state.rate)); } catch (e) {}
   });
 
