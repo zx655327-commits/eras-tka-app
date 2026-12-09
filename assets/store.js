@@ -15,6 +15,8 @@ window.ERAS_CONFIG = {
      填入後病人端觀看紀錄會自動傳回後台，團隊端密碼改由後台「帳號密碼」工作表驗證。
      設定步驟見「後台_GoogleAppsScript/後台設定步驟.md」。 */
   cloudUrl: 'https://script.google.com/macros/s/AKfycbzz8l7kjHdWbLpiohRCA2XXGOiC9R85kNs6MsXDuj0Phg2cSv1c_Uf_uc2DTd07n9m3bQ/exec',
+  hospName: '長庚醫院',  // 主責醫院格式執行項目清單表頭（僅團隊後台列印／Word 使用）
+  hospCode: 'KCGMH',
   apiBase: '',          // 舊版院內伺服器介面（未使用）
   idleSeconds: 180,
   earliestSurgery: '08:00', // 手術時間未確定時，禁食試算器採用的「最早可能手術時間」（請依院內第一台刀時間調整）     // 超過這段時間沒有操作且影片未播放，就不再累計觀看時間

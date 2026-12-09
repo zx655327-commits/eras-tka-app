@@ -259,6 +259,45 @@
     a.download = fname;
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
+  /* ───────── 主責醫院繳交格式（KCGMH-JRS11 範本）：列印／PDF、Word ───────── */
+  function jrsOf(m) {
+    var p = profOf(m), last = latestByItem(loadCare().filter(function (x) { return x.mrn === m; }));
+    var ci = Store.clinicInfo(m, (Store.listPatients().filter(function (v) { return v.mrn === m; })[0] || {}).clinicDate);
+    return window.ERAS_JRS.sheet({ caseNo: p.caseNo, dob: p.dob, sex: p.sex, clinicDate: ci.date, nhiCode: p.nhiCode,
+      admDate: p.admDate, procName: p.procName, surgDate: p.surgDate, dcDate: p.dcDate }, last, CFG);
+  }
+  function jrsPrint(ms, title) {
+    var w = window.open('', '_blank');
+    if (!w) { alert('瀏覽器擋住了新視窗，請允許此網站開啟彈出視窗後再按一次。'); return; }
+    w.document.open();
+    w.document.write('<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' + window.ERAS_JRS.CSS +
+      '</style></head><body><div class="btns"><button onclick="window.print()">列印／另存 PDF</button></div>' +
+      ms.map(function (m) { return jrsOf(m).html; }).join('') + '<script>setTimeout(function(){window.print()},300)<\/script></body></html>');
+    w.document.close();
+  }
+  function jrsWord(ms, fname) {
+    var h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8"><title>ERAS 個案照護執行項目清單</title><style>' + window.ERAS_JRS.CSS +
+      '@page WordSection1{size:595.3pt 841.9pt;margin:42pt 21pt 42pt 21pt}div.WordSection1{page:WordSection1}' +
+      '.jrs{page-break-after:always}</style></head><body><div class="WordSection1">' +
+      ms.map(function (m) { return jrsOf(m).html; }).join('') + '</div></body></html>';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + h], { type: 'application/msword' }));
+    a.download = fname;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function jrsName(m) { var p = profOf(m); return (p.caseNo || m).replace(/[\\/:*?"<>|]/g, '_'); }
+  $('btnJrsPt').addEventListener('click', function () { if (state.mrn) jrsPrint([state.mrn], 'ERAS 執行項目清單_' + jrsName(state.mrn)); });
+  $('btnJrsDocPt').addEventListener('click', function () { if (state.mrn) jrsWord([state.mrn], 'ERAS執行項目清單_' + jrsName(state.mrn) + '.doc'); });
+  $('btnJrsAll').addEventListener('click', function () {
+    var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
+    jrsPrint(ms, 'ERAS 執行項目清單_主責醫院格式_' + ms.length + '位');
+  });
+  $('btnJrsDocAll').addEventListener('click', function () {
+    var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
+    jrsWord(ms, 'ERAS執行項目清單_主責醫院格式_' + ms.length + '位_' + localNow().slice(0, 10) + '.doc');
+  });
+
   $('btnPrintPt').addEventListener('click', function () {
     if (state.mrn) printDoc('ERAS 執行項目清單_' + state.mrn, ptSection(state.mrn));
   });
@@ -418,12 +457,23 @@
     if (pv && pv.users && pv.users.length > 1) nm.title = '曾用來登入的姓名：' + pv.users.join('、');
     fld('病人姓名（可更正）', nm);
     fld('手術日期', d); fld('手術時間', t); fld('手術側', s); fld('病房床號', b);
+    /* 主責醫院繳交格式（KCGMH-JRS11 範本）表頭欄位 */
+    function inp(type, val, ph, max) { var e = document.createElement('input'); e.type = type; e.value = val || ''; if (ph) e.placeholder = ph; if (max) e.maxLength = max; return e; }
+    var cno = inp('text', p.caseNo, '例：KCGMH-JRS12', 30), dob = inp('date', p.dob), adm = inp('date', p.admDate), dcd = inp('date', p.dcDate);
+    var nhi = inp('text', p.nhiCode, '例：64164B', 12), proc = inp('text', p.procName, '例：TOTAL KNEE REPLACEMENT', 80);
+    var sex = document.createElement('select'); sex.className = 'select';
+    ['', '男', '女'].forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v || '—'; sex.appendChild(o); });
+    sex.value = p.sex || '';
+    var sub = document.createElement('div'); sub.className = 'prof-sub'; sub.textContent = '主責醫院執行項目清單表頭';
+    f.appendChild(sub);
+    fld('案件號', cno); fld('出生年月日', dob); fld('性別', sex); fld('入院日期', adm); fld('出院日期', dcd); fld('手術健保碼', nhi); fld('術式名稱', proc);
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = '儲存手術資料';
     var m = document.createElement('span'); m.className = 'cd-st';
     m.textContent = saved && saved.at ? '最後更新：' + ((roleById(saved.by) || { name: saved.by }).name) + ' ' + showIso(saved.at) : '尚未填寫；病房護理師的時限提醒會依手術時間計算';
     btn.addEventListener('click', function () {
       var keepName = nm.value.trim(), orig = pv && pv.name;
-      saveProf(state.mrn, { name: keepName && keepName !== orig ? keepName : '', surgDate: d.value, surgTime: t.value, side: s.value, bed: b.value.trim() });
+      saveProf(state.mrn, { name: keepName && keepName !== orig ? keepName : '', surgDate: d.value, surgTime: t.value, side: s.value, bed: b.value.trim(),
+        caseNo: cno.value.trim(), dob: dob.value, sex: sex.value, admDate: adm.value, dcDate: dcd.value, nhiCode: nhi.value.trim(), procName: proc.value.trim() });
       renderPatient();
     });
     f.appendChild(btn); f.appendChild(m);
