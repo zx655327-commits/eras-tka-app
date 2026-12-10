@@ -56,7 +56,7 @@
     var h = withId ? ['病歷號', '姓名', '研究編號'] : ['研究編號'];
     STAGES.forEach(function (s, i) { h.push('第' + (i + 1) + '段影片播放次數'); });
     return h.concat(['影片播放總次數', '觀看日期數', '首次觀看', '最後觀看', '完成主要項目數(/' + MAINS.length + ')', '完成衛教段落數(/' + STAGES.length + ')',
-      'teach-back 已評估項目數(/15)', '首次通過項目數', '首次通過率(%)', '再次衛教後已理解項目數', '再次衛教後達成率(%)', '未評估項目數', '尚未填寫項目數', 'teach-back 再次評估項目數', '再次衛教（自主複習）次數', '複習日數（首日以外）', '模擬資料']);
+      'teach-back 已評估項目數(/' + ((window.ERAS_TEACHBACK && window.ERAS_TEACHBACK.ITEMS.length) || 13) + ')', '首次通過項目數', '首次通過率(%)', '再次衛教後已理解項目數', '再次衛教後達成率(%)', '未評估項目數', '尚未填寫項目數', 'teach-back 再次評估項目數', '再次衛教（自主複習）次數', '複習日數（首日以外）', '模擬資料']);
   }
   function line(r, withId) {
     var a = withId ? [r.mrn, r.name, r.studyId] : [r.studyId || '（未填）'];

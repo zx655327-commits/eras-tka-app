@@ -749,10 +749,38 @@
     var box = $('voiceText'); box.innerHTML = ''; tts.spans = [];
     for (var i = 0; i < text.length; i++) { var s = document.createElement('span'); s.textContent = text[i]; box.appendChild(s); tts.spans.push(s); }
     tts.last = -1; tts.exact = false;
+    /* 品項照片（2026-12-10）：念到該品項名稱時，畫面彈出照片 3 秒 */
+    var n = NODES[state.id];
+    tts.pops = ((n && n.popups) || []).map(function (p) {
+      var im = new Image(); im.src = p.src;   // 預先載入
+      return { pos: text.indexOf(p.key), src: p.src, alt: p.alt, shown: false };
+    }).filter(function (p) { return p.pos >= 0; });
+  }
+  var popTimer = null;
+  function popHide() { clearTimeout(popTimer); var el = $('itemPop'); if (el) el.classList.remove('show'); }
+  function popShow(p) {
+    var el = $('itemPop');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'itemPop'; el.setAttribute('role', 'img');
+      el.innerHTML = '<img alt=""><div class="cap"></div>';
+      el.addEventListener('click', popHide);
+      document.body.appendChild(el);
+    }
+    el.querySelector('img').src = p.src; el.querySelector('img').alt = p.alt;
+    el.querySelector('.cap').textContent = p.alt;
+    el.setAttribute('aria-label', p.alt);
+    el.classList.add('show');
+    clearTimeout(popTimer); popTimer = setTimeout(popHide, 3000);
+  }
+  function popCheck(idx) {
+    var hit = null;
+    (tts.pops || []).forEach(function (p) { if (!p.shown && idx >= p.pos) { p.shown = true; hit = p; } });
+    if (hit) popShow(hit);
   }
   function ttsMark(idx, len) {
     var sp = tts.spans; if (!sp.length || idx < 0 || idx >= sp.length) return;
     len = Math.max(1, len || 1);
+    popCheck(idx);
     var stop = /[。！？；!?;\n]/;
     var a = idx; while (a > 0 && !stop.test(sp[a - 1].textContent)) a--;
     var b = idx; while (b < sp.length - 1 && !stop.test(sp[b].textContent)) b++;
@@ -813,7 +841,7 @@
   function narrKey(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return 'n' + (h >>> 0).toString(36); }
   function narrRate() { try { narr.defaultPlaybackRate = narr.playbackRate = state.rate < 1 ? 0.85 : 1; } catch (e) {} }
   function narrStop() { clearInterval(narrTimer); narrTimer = null; narr.onended = narr.onerror = null; try { narr.pause(); } catch (e) {} }
-  function ttsStop() { ttsSeq++; narrStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); ttsClear(); }
+  function ttsStop() { ttsSeq++; narrStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); ttsClear(); popHide(); }
   /* plain＝使用導覽：只念出來，不改動解說文字框、不影響項目完成判定 */
   function speak(text, plain) {
     var busy = ('speechSynthesis' in window) && (speechSynthesis.speaking || speechSynthesis.pending);   // 停止前是否正在念

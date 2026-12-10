@@ -252,7 +252,7 @@ window.ERAS_NODES = {
   postop_care: {
     stage: 's3', main: true, review: 'pending',
     title: '術後管路、點滴與及早進食',
-    script: '手術後，有些病人不會放尿管或引流管；如果有放，骨科醫師每天都會評估，盡早幫您拔除，方便您下床活動。手術後只要可以喝水，點滴就會盡早停止，不會一直打。不噁心時就可以開始喝水、進食。手術當天和術後第一天，護理師會詢問您有沒有噁心、想吐；如果覺得噁心或吐了，請馬上告訴護理師，可以給您止吐藥。',
+    script: '手術後，有些病人不會放尿管或引流管；如果有放，骨科醫師每天都會評估，盡早幫您拔除，方便您下床活動。手術後只要可以喝水，點滴就會盡早停止，不會一直打。不噁心時就可以開始喝水、進食。手術當天和術後第一天，護理師會詢問您有沒有噁心、想吐；如果覺得噁心或想吐，請馬上告訴護理師，可以給您止吐藥。',
     corePoint: '尿管、引流管不一定會放，有放會每天評估盡早拔除；可以喝水後點滴就盡早停；噁心想吐請馬上說。',
     checklist: [
       '了解尿管、引流管不一定會放，有放會每天評估盡早拔除',
@@ -389,7 +389,7 @@ window.ERAS_NODES = {
       '知道回診日期（出院後會安排 2 次門診追蹤）',
       '出院 30 天內若到急診、再住院或再手術，會告訴術後加速康復個管師'
     ],
-    redFlag: '出院後若傷口紅腫熱痛、流膿、發燒，或小腿單側腫痛、突然胸痛或呼吸喘，請立即回診或到急診。',
+    redFlag: '出院後若傷口紅、腫、熱、痛越來越嚴重，有分泌物、流膿，或發燒，請盡快回診。',
     survey: true,
     next: 'home_rehab'
   },
@@ -405,14 +405,11 @@ window.ERAS_NODES = {
     next: 'warning_signs'
   },
   warning_signs: {
-    stage: 's5', main: true, review: 'pending', title: '出院後的警訊：何時回診或立即求助',
-    script: '回家後，請注意下面這些情形。第一，傷口紅、腫、熱、痛越來越嚴重，有分泌物、流膿，或是發燒，可能是感染，請盡快回診。第二，單側小腿腫脹、疼痛、發熱，可能是靜脈血栓，請盡快就醫。第三，突然胸痛、呼吸喘或咳血，請立即撥打 119。第四，跌倒後膝蓋不能踩地或變形，請就醫。第五，膝蓋疼痛或腫脹越來越厲害，吃止痛藥也沒有改善，請聯絡醫療團隊。回診時間與聯絡電話，請以出院衛教單為準。',
-    corePoint: '傷口感染、小腿單側腫痛要盡快就醫；突然胸痛、呼吸喘或咳血請立即撥打 119。',
-    redFlag: '突然胸痛、呼吸困難或咳血，請立即撥打 119。',
+    stage: 's5', main: true, review: 'pending', title: '出院後的警訊：傷口要注意的情形',
+    /* 2026-12-10 依使用者指示：僅保留第一點，「可能是感染」以後全部刪除 */
+    corePoint: '回家後，請注意：傷口紅、腫、熱、痛越來越嚴重，有分泌物、流膿，或是發燒。',
     checklist: [
-      '知道傷口感染的徵象：紅腫熱痛加劇、流膿、發燒',
-      '知道血栓的徵象：小腿單側腫痛；胸痛、呼吸喘要打 119',
-      '知道回診時間與聯絡電話（依出院衛教單）'
+      '知道要注意：傷口紅腫熱痛越來越嚴重、有分泌物或流膿、發燒'
     ],
     next: 'closing'
   },
@@ -462,8 +459,8 @@ window.ERAS_REVISED = {
     pain_mild:         [['pain_0_3.webp', '0～3分：把握時機下床']],
     pain_severe:       [['pain_7_knee.webp', '7分以上或小腿單側腫痛、腳趾麻木冰冷、傷口大量滲血、胸痛呼吸喘：立刻按鈴']],
     dizzy:             [['dizzy.webp', '第一次下床可能會頭暈']],
-    discharge:         [['return_date.webp', '記下返診日期']],
-    warning_signs:     [['chest_pain_119.webp', '胸痛、呼吸喘：撥119']]
+    discharge:         [['return_date.webp', '記下返診日期']]
+    /* warning_signs 的「胸痛撥119」圖卡已隨內容刪除（2026-12-10） */
   };
   Object.keys(M).forEach(function (k) {
     if (window.ERAS_NODES[k]) window.ERAS_NODES[k].images = M[k].map(function (x) { return { src: 'img/' + x[0], alt: x[1] }; });
@@ -523,9 +520,7 @@ window.ERAS_REVISED = {
       ['您平常吃的藥（例如抗凝血劑、降血糖藥、降血壓藥），手術前要怎麼處理？'],
       ['手術前您可以先做哪些準備，幫助術後恢復？']] },
     { id: 'g2', name: '麻醉進階照護方法', short: '麻醉照護', tb: [
-      ['進入手術室後大概會經歷哪些流程？', 'proposal'],
-      ['麻醉團隊會用哪些方法幫您預防噁心嘔吐、保持體溫？'],
-      ['手術中或麻醉醒來時，如果覺得冷、噁心、疼痛或其他不舒服，您可以怎麼做？']] },
+      ['進階麻醉照護有哪些選擇？要和誰討論？']] },   /* 2026-12-10 依使用者指示：刪除原第 1 題（進入手術室流程）與第 2 題（預防噁心嘔吐、保持體溫），原第 3 題（不舒服時怎麼做）改為進階麻醉照護；本段僅 1 題 */
     { id: 'g3', name: '多模式止痛方式', short: '止痛', tb: [
       ['您知道有哪些止痛方式可以選擇嗎？如果術後疼痛，您可以如何告訴醫護人員？', 'proposal'],
       ['請用 0～10 分說說看，疼痛幾分時要告訴護理師？出現哪些情形要立即求助？'],
@@ -537,15 +532,51 @@ window.ERAS_REVISED = {
     { id: 'g5', name: '術後復健配合', short: '術後復健', tb: [
       ['術後早期下床與使用助行器時需要注意什麼？', 'proposal'],
       ['在床上可以做什麼運動預防血栓？請示範一次。'],
-      ['出院後出現哪些情形需要回診或求助？', 'proposal']] },
+      ['出院後傷口出現哪些情形需要注意？']] },   /* 2026-12-10 依使用者指示改寫（原為計畫書題目「出院後出現哪些情形需要回診或求助？」），改為草案待 CVI */
     { id: 'end', name: '滿意度填寫', extra: true }
   ];
   window.ERAS_EDU_STAGES = window.ERAS_STAGES.filter(function (s) { return !s.extra; });
 
+  /* 2026-12-10 依麻醉科「骨科手術進階麻醉照護」說明單（20260903 版）改寫為病人易懂的說明，新增兩項（待麻醉科確認） */
+  var ADV_IMG = [{ src: 'img/anes_advanced.webp', alt: '麻醉科「骨科手術進階麻醉照護」說明單（點一下放大）' }];
+  N.anes_adv1 = {
+    stage: 'g2', main: true, review: 'pending',
+    title: '進階麻醉照護（一）：麻醉更精準、醒得更順',
+    corePoint: '進階麻醉照護健保不給付，如有需要，可以和麻醉醫師討論是否使用。不選用，麻醉團隊一樣會用標準方式保障您的安全。',
+    script: '進階麻醉照護健保不給付，如有需要，可以和麻醉醫師討論是否使用。第一類是讓麻醉更精準、醒得更順。' +
+      '第一，腦波監測貼片：在額頭貼上貼片，隨時看麻醉的深度，讓麻醉藥量剛剛好，不會太深或太淺，醒得比較快，也能減少手術後意識混亂。' +
+      '第二，進階體溫維持：從手術中到醒來，用保溫設備維持體溫，避免醒來發抖。體溫太低，可能讓出血變多、醒得比較慢。' +
+      '第三，最適肌張力輔助裝置：麻醉時會用讓肌肉放鬆的藥，手術結束前用新型解藥，讓肌肉力量又快又完整地恢復，呼吸比較有力，減少嗆咳與吸入性肺炎。' +
+      '第四，上聲門通氣術，也就是喉頭面罩：時間較短的手術，可以用拋棄式喉頭面罩代替氣管內管，減少手術後喉嚨不舒服，是否適用由麻醉醫師評估。' +
+      '第五，護眼貼片：手術中用矽膠貼片保護眼睛，避免眼角膜乾燥受傷。',
+    /* 2026-12-10 語音念到該品項時，畫面彈出品項照片 3 秒（照片取自麻醉科說明單） */
+    popups: [['腦波監測貼片', 'adv1'], ['進階體溫維持', 'adv2'], ['最適肌張力輔助裝置', 'adv3'], ['上聲門通氣術', 'adv4'], ['護眼貼片', 'adv5']],
+    images: ADV_IMG
+  };
+  N.anes_adv2 = {
+    stage: 'g2', main: true, review: 'pending',
+    title: '進階麻醉照護（二）：減少噁心與疼痛',
+    corePoint: '8 項全部選用：一般約 17,215 元；體重超過 90 公斤或 BMI 超過 35 約 24,715 元。費用以醫院最新公告為準。健保不給付，如有需要可和麻醉醫師討論是否使用，有疑問也可以問個管師。',
+    script: '第二類是減少噁心與疼痛。' +
+      '第六，止吐針劑：在手術中或醒來時打止吐針，減少噁心嘔吐。' +
+      '第七，針劑止痛組合：包括消炎止痛針「得術素」，以及止痛針「舒疼」。在下刀前或手術中給藥，從源頭減少發炎、加強止痛，也能少用嗎啡類止痛藥。' +
+      '第八，超音波導引神經阻斷：用超音波找到腿部神經，在神經旁邊打局部麻醉藥，讓膝蓋一段時間比較不痛，可能在手術前或手術後施打。' +
+      '這些項目健保不給付，如有需要，可以和麻醉醫師討論是否使用。',
+    popups: [['止吐針劑', 'adv6'], ['針劑止痛組合', 'adv7'], ['超音波導引神經阻斷', 'adv8']],
+    images: ADV_IMG
+  };
+  [N.anes_adv1, N.anes_adv2].forEach(function (n) {
+    n.popups = n.popups.map(function (p) { return { key: p[0], src: 'img/' + p[1] + '.webp', alt: p[0] }; });
+  });
+  if (window.ERAS_REVISED) {
+    window.ERAS_REVISED.items.anes_adv1 = { type: '新增', basis: '麻醉科「骨科手術進階麻醉照護」說明單（20260903）1–5', text: ['整項新增：腦波監測貼片、進階體溫維持、最適肌張力輔助裝置、上聲門通氣術（喉頭面罩）、護眼貼片，改寫為病人易懂說明並列出費用'] };
+    window.ERAS_REVISED.items.anes_adv2 = { type: '新增', basis: '麻醉科「骨科手術進階麻醉照護」說明單（20260903）6–8 與合計', text: ['整項新增：止吐針劑、針劑止痛組合（得術素、舒疼）、超音波導引神經阻斷；8 項合計費用；提醒與麻醉醫師討論後決定'] };
+  }
+
   var G = {
     intro: ['welcome'],
     g1: ['history', 'meds', 'med_anticoag', 'med_diabetes', 'med_bp', 'resp', 'nutrition', 'exam'],
-    g2: ['ponv', 'intraop', 'discomfort'],
+    g2: ['ponv', 'intraop', 'discomfort', 'anes_adv1', 'anes_adv2'],
     g3: ['pain_intro', 'pain_assess', 'pain_mild', 'pain_moderate', 'pain_severe'],
     g4: ['fasting', 'fasting_clear', 'fasting_violation', 'surgery_day', 'identity'],
     g5: ['postop_care', 'rehab', 'dizzy', 'weight_bearing', 'walker', 'cpm', 'fall_prevention', 'discharge', 'home_rehab', 'warning_signs'],
@@ -580,15 +611,18 @@ window.ERAS_REVISED = {
   N.surgery_day.corePoint = '手術前請依護理師指導，用肥皂或含抗菌劑的沐浴乳洗澡，降低傷口感染。手術當日請更換病人服，取下假牙、飾品等金屬物品，並卸除指甲油。術前用藥請依麻醉科醫師的指示服用或暫停。接近手術時間時，工作人員會協助您前往手術室。';
   N.fasting.script = N.fasting.script.replace('請在右側輸入手術時間', '請在下方輸入手術時間');
   N.discharge.survey = false;
+  /* 2026-12-10 新增影片：22 看得到杯底的清澈液體可以喝（原片無聲，補成人女聲旁白）、23 牛奶豆漿米漿與含果粒飲料不可以 */
+  N.fasting_clear.videos = ['v/22.mp4', 'v/23.mp4'];
   N.welcome.corePoint = N.welcome.corePoint.replace('接下來會依序說明：術前準備、麻醉、疼痛控制、早期活動與出院後追蹤。', '接下來分五段說明：門診麻醉評估、麻醉進階照護方法、多模式止痛方式、術前準備、術後復健配合，最後填寫滿意度。');
   N.closing.title = '滿意度填寫與結語';
 })();
 /* 圖卡與影片加上版本號：檔案更新後，避免手機或瀏覽器沿用舊的快取檔案。更新圖檔或影片時請把 ASSET_V 改成新的值 */
 (function () {
-  var ASSET_V = 'r20261210e';
+  var ASSET_V = 'r20261210m';
   Object.keys(window.ERAS_NODES).forEach(function (k) {
     var n = window.ERAS_NODES[k];
     if (n.videos) n.videos = n.videos.map(function (v) { return v.split('?')[0] + '?v=' + ASSET_V; });
     if (n.images) n.images.forEach(function (im) { im.src = im.src.split('?')[0] + '?v=' + ASSET_V; });
+    if (n.popups) n.popups.forEach(function (im) { im.src = im.src.split('?')[0] + '?v=' + ASSET_V; });
   });
 })();

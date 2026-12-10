@@ -1,6 +1,7 @@
 /*
  * Teach-back 理解查核表（ERAS 個管師使用）＋研究編號
  * 依 11/19 論文計畫書（APP 版）第一章第五節、第三章第六節之三、第七節之三：
+ *   （2026-12-10 起改為五個衛教段落，第二段 1 題、其餘各 3 題，共 13 項，以下「15」請依實際題數）
  *   五個衛教階段各 3 項核心確認項目，共 15 項；各項評為已理解、部分理解、尚未理解或未評估（記錄原因）。
  *   部分理解或尚未理解者，以標準化補充說明再次澄清並提供再次觀看，之後重新評估。
  *   衛教理解達成率：首次通過率＝首次評為已理解之項目數 ÷ 應評估項目數（15）× 100%；
@@ -18,8 +19,8 @@
      題目來自 nodes.js 各段落的 tb：[題目, 'proposal'＝沿用 11/19 計畫書所列核心問題]；其餘為草案，待 CVI。 */
   var ITEMS = [];
   STAGES.forEach(function (s) {
-    [0, 1, 2].forEach(function (i) {
-      var q = (s.tb || [])[i];
+    var tbs = (s.tb && s.tb.length) ? s.tb : [null];   /* 每段題數依 tb 而定（第二段 1 題，其餘 3 題） */
+    tbs.forEach(function (q, i) {
       ITEMS.push({ id: s.id + '_' + (i + 1), stage: s.id, no: i + 1, text: q ? q[0] : PENDING, pending: !q, draft: !!q && q[1] !== 'proposal' });
     });
   });
@@ -60,7 +61,7 @@
       var a = load(); if (a.SIM0001) return;
       var at = new Date().toISOString(), res = {};
       ITEMS.forEach(function (x, i) {
-        var f = i % 5 === 3 ? '部分理解' : (i === 14 ? '未評估' : '已理解');
+        var f = i % 5 === 3 ? '部分理解' : (i === ITEMS.length - 1 ? '未評估' : '已理解');
         res[x.id] = { first: { result: f, note: f === '未評估' ? '模擬：病人疲倦，改日評估' : '', at: at, by: '術後加速康復個管師' } };
         if (f === '部分理解') res[x.id].second = { result: '已理解', note: '', at: at, by: '術後加速康復個管師' };
       });
@@ -116,9 +117,10 @@
     thead.appendChild(hr); tbl.appendChild(thead);
     var tb = el('tbody');
     STAGES.forEach(function (s, si) {
-      ITEMS.filter(function (x) { return x.stage === s.id; }).forEach(function (x, i) {
+      var rows = ITEMS.filter(function (x) { return x.stage === s.id; });
+      rows.forEach(function (x, i) {
         var it = r.items[x.id] || {}, tr = el('tr');
-        if (i === 0) { var c = el('td', 'tb-stage', '第' + '一二三四五'[si] + '段\n' + s.name); c.rowSpan = 3; tr.appendChild(c); }
+        if (i === 0) { var c = el('td', 'tb-stage', '第' + '一二三四五'[si] + '段\n' + s.name); c.rowSpan = rows.length; tr.appendChild(c); }
         tr.appendChild(el('td', 'wrap' + (x.pending ? ' tb-pending' : ''), x.no + '. ' + x.text + (x.draft ? '（草案，待 CVI）' : '')));
         var f = sel(it.first && it.first.result), needSecond = function () { return f.value === '部分理解' || f.value === '尚未理解'; };
         var sc = sel(it.second && it.second.result, !needSecond());
