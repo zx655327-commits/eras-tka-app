@@ -8,7 +8,7 @@
   function roleName() {
     var id = null; try { id = sessionStorage.getItem('eras_team_role'); } catch (e) {}
     var r = ROLES.filter(function (x) { return x.id === id; })[0];
-    return r ? r.name : 'ERAS 團隊';
+    return r ? r.name : '術後加速康復團隊';
   }
   function authed() { return window.ERAS_TEAM && window.ERAS_TEAM.isAdmin(); }
 
@@ -128,7 +128,7 @@
       Q.update(q.id, function (x) {
         x.createdAt = new Date(now - d.h * 3600e3).toISOString();
         x.status = d.status;
-        x.replies = (d.replies || []).map(function (r) { return { at: new Date(now - r.h * 3600e3).toISOString(), role: 'ERAS 個管師', note: r.note }; });
+        x.replies = (d.replies || []).map(function (r) { return { at: new Date(now - r.h * 3600e3).toISOString(), role: '術後加速康復個管師', note: r.note }; });
       });
     });
   }

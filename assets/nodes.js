@@ -6,7 +6,7 @@
  */
 window.ERAS_STAGES = [
   /* 依 11/19 論文計畫書（APP 版）之五個衛教階段；開場與結語不屬五個衛教階段（extra），不列入進度條、完成階段數與 teach-back */
-  { id: 'intro', name: 'ERAS 簡介', short: '簡介', extra: true },
+  { id: 'intro', name: '術後加速康復簡介', short: '簡介', extra: true },
   { id: 's1', name: '術前準備', short: '術前準備' },          // 門診評估、居家準備、禁食禁飲、入院準備與手術前注意事項
   { id: 's2', name: '麻醉與手術流程', short: '麻醉手術' },    // 麻醉評估、進入手術室、監測、麻醉方式、安全查核
   { id: 's3', name: '術後疼痛控制', short: '疼痛控制' },      // NRS 回報、多模式止痛、止痛藥物與副作用
@@ -32,7 +32,7 @@ window.ERAS_NODES = {
   },
   reason: {
     stage: 'intro', main: true, title: '為什麼建議做人工膝關節置換',
-    videos: ['v/03.mp4', 'v/05.mp4', 'v/04.mp4']   /* 2026-11-28：先講手術（03 退化建議手術→05 替換磨損關節），再講 ERAS（04），銜接下一項 06 ERAS 流程 */,
+    videos: ['v/03.mp4', 'v/05.mp4', 'v/04.mp4']   /* 2026-11-28：先講手術（03 退化建議手術→05 替換磨損關節），再講術後加速康復（04），銜接下一項 06術後加速康復流程 */,
     corePoint: '膝痛影響生活品質時，手術是替換磨損的關節表面，幫助您恢復活動力。',
     checklist: [
       '了解膝關節置換是替換磨損的關節表面，目的是恢復行走與活動力',
@@ -41,7 +41,7 @@ window.ERAS_NODES = {
     next: 'eras_flow'
   },
   eras_flow: {
-    stage: 'intro', main: true, title: 'ERAS 照護流程簡介',
+    stage: 'intro', main: true, title: '術後加速康復照護流程簡介',
     videos: ['v/06.mp4'],
     corePoint: '接下來會依序說明：術前準備、麻醉、疼痛控制、早期活動與出院後追蹤。',
     next: 'history'
@@ -161,9 +161,9 @@ window.ERAS_NODES = {
   },
   fasting: {
     stage: 's1', main: true, review: 'pending',
-    title: 'ERAS 術前禁食與補水（8-2 原則）',
+    title: '術前禁食與補水（8-2 原則）',
     tool: 'fasting',
-    script: '以前手術常從半夜就不吃不喝。現在 ERAS 流程更人性化：手術前 8 小時停止吃固體食物、牛奶和豆漿；手術前 2 小時以前，可以喝清澈無渣的液體，例如醫院提供的術前碳水飲品或白開水。糖尿病人是否喝碳水飲品，請依個管師指示。請在右側輸入手術時間，看看您的截止時間。',
+    script: '以前手術常從半夜就不吃不喝。現在術後加速康復的流程更人性化：手術前 8 小時停止吃固體食物、牛奶和豆漿；手術前 2 小時以前，可以喝清澈無渣的液體，例如醫院提供的術前碳水飲品或白開水。糖尿病人是否喝碳水飲品，請依個管師指示。請在右側輸入手術時間，看看您的截止時間。',
     corePoint: '固體食物與奶類：術前 8 小時停止；清澈無渣液體：術前 2 小時前喝完。',
     checklist: [
       '用「禁食試算器」輸入手術時間，記下兩個截止時間',
@@ -382,12 +382,12 @@ window.ERAS_NODES = {
     stage: 's5', main: true, title: '出院衛教與傷口照護',
     videos: ['v/20.mp4'],
     review: 'pending',
-    corePoint: '出院前，護理師會說明傷口照護、居家活動與回診追蹤。出院時疼痛目標約在 3 分以下；出院後會安排 2 次門診追蹤。出院 30 天內如果到急診、再次住院或再次手術，請告訴 ERAS 個管師。',
+    corePoint: '出院前，護理師會說明傷口照護、居家活動與回診追蹤。出院時疼痛目標約在 3 分以下；出院後會安排 2 次門診追蹤。出院 30 天內如果到急診、再次住院或再次手術，請告訴術後加速康復個管師。',
     checklist: [
       '知道傷口怎麼照顧、什麼時候換藥',
       '出院時疼痛約 3 分以下，回家依醫囑服用止痛藥',
       '知道回診日期（出院後會安排 2 次門診追蹤）',
-      '出院 30 天內若到急診、再住院或再手術，會告訴 ERAS 個管師'
+      '出院 30 天內若到急診、再住院或再手術，會告訴術後加速康復個管師'
     ],
     redFlag: '出院後若傷口紅腫熱痛、流膿、發燒，或小腿單側腫痛、突然胸痛或呼吸喘，請立即回診或到急診。',
     survey: true,
@@ -431,7 +431,7 @@ window.ERAS_ORDER = Object.keys(window.ERAS_NODES);
 /* 2026-11-28 依健保 ERAS 推廣計畫附件七新增／修改的內容：團隊端「內容審核狀態」分頁以紅字粗體標示，供審查 */
 window.ERAS_REVISED = {
   date: '2026-11-28',
-  source: '健保 ERAS 推廣計畫（115/8/4 修正）附件七 關節置換術執行項目清單',
+  source: '健保術後加速康復推廣計畫（115/8/4 修正）附件七 關節置換術執行項目清單',
   items: {
     resp:        { type: '修改', basis: '門診 9 戒酒諮詢', text: ['標題加入「戒酒」', '說明：告知飲酒量，術前減少或停止喝酒，需要時提供戒菸或戒酒諮詢', '自我檢核新增：告知醫護人員平常的飲酒量，手術前減少或停止喝酒'] },
     nutrition:   { type: '新增', basis: '門診 6 營養諮詢；手術後 8 術後營養照護', text: ['整項新增：術前營養評估、三餐均衡與蛋白質、糖尿病控糖、術後及早進食（含 3 項自我檢核）'] },
@@ -502,17 +502,90 @@ window.ERAS_REVISED = {
 /* 2026-11-28 ERAS 簡介合併為一項，6 段影片連續播放完畢（01 歡迎 → 02 開場 → 03 退化建議手術 → 05 替換磨損關節 → 04 ERAS 的意思 → 06 ERAS 流程） */
 (function () {
   var N = window.ERAS_NODES;
-  N.welcome.title = 'ERAS 簡介：從術前到出院的照護流程';
+  N.welcome.title = '術後加速康復簡介：從術前到出院的照護流程';
   N.welcome.videos = ['v/01.mp4', 'v/02.mp4', 'v/03.mp4', 'v/05.mp4', 'v/04.mp4', 'v/06.mp4'];
-  N.welcome.corePoint = '歡迎您與家屬一起觀看。膝痛影響生活品質時，手術是替換磨損的關節表面，幫助您恢復活動力；ERAS 不是趕出院，而是由團隊安全、有計畫地陪您恢復。接下來會依序說明：術前準備、麻醉、疼痛控制、早期活動與出院後追蹤。';
+  N.welcome.corePoint = '歡迎您與家屬一起觀看。膝痛影響生活品質時，手術是替換磨損的關節表面，幫助您恢復活動力；術後加速康復不是趕出院，而是由團隊安全、有計畫地陪您恢復。接下來會依序說明：術前準備、麻醉、疼痛控制、早期活動與出院後追蹤。';
   N.welcome.checklist = N.reason.checklist;
   N.welcome.next = 'history';
   ['opening', 'reason', 'eras_flow'].forEach(function (k) { delete N[k]; });
   window.ERAS_ORDER = window.ERAS_ORDER.filter(function (k) { return N[k]; });
 })();
+/* 2026-12-10 依 ERAS 個管師試用建議：改為「ERAS 簡介＋五個衛教段落」共六段，再填滿意度。
+   ・一段之內影片與語音自動連續播放，不再逐項打勾；整段看完，由個管師以該段 3 題做 teach-back（簡介不做）。
+   ・段落 id 改為 g1～g5（舊的 s1～s5 為原五階段，意義不同，避免舊紀錄混用）。
+   ・teach-back 題目放在段落設定的 tb；from 標示沿用 11/19 計畫書第 1 題者，其餘為草案，待 CVI。 */
+(function () {
+  var N = window.ERAS_NODES;
+  window.ERAS_STAGES = [
+    { id: 'intro', name: '術後加速康復簡介', short: '簡介', extra: true },
+    { id: 'g1', name: '門診麻醉評估', short: '麻醉評估', tb: [
+      ['手術前要主動告訴麻醉醫師哪些事？（例如過敏史、以前麻醉後噁心嘔吐、過去病史、手術史、家族史）'],
+      ['您平常吃的藥（例如抗凝血劑、降血糖藥、降血壓藥），手術前要怎麼處理？'],
+      ['手術前您可以先做哪些準備，幫助術後恢復？']] },
+    { id: 'g2', name: '麻醉進階照護方法', short: '麻醉照護', tb: [
+      ['進入手術室後大概會經歷哪些流程？', 'proposal'],
+      ['麻醉團隊會用哪些方法幫您預防噁心嘔吐、保持體溫？'],
+      ['手術中或麻醉醒來時，如果覺得冷、噁心、疼痛或其他不舒服，您可以怎麼做？']] },
+    { id: 'g3', name: '多模式止痛方式', short: '止痛', tb: [
+      ['您知道有哪些止痛方式可以選擇嗎？如果術後疼痛，您可以如何告訴醫護人員？', 'proposal'],
+      ['請用 0～10 分說說看，疼痛幾分時要告訴護理師？出現哪些情形要立即求助？'],
+      ['為什麼術後要把疼痛控制好？']] },
+    { id: 'g4', name: '術前準備', short: '術前準備', tb: [
+      ['手術前為什麼需要禁食禁飲？', 'proposal'],
+      ['手術前幾小時要停止吃東西？幾小時要停止喝清澈的水？不小心吃了怎麼辦？'],
+      ['手術當天要取下或準備哪些東西？（假牙、金屬飾品、指甲油、術前用藥）']] },
+    { id: 'g5', name: '術後復健配合', short: '術後復健', tb: [
+      ['術後早期下床與使用助行器時需要注意什麼？', 'proposal'],
+      ['在床上可以做什麼運動預防血栓？請示範一次。'],
+      ['出院後出現哪些情形需要回診或求助？', 'proposal']] },
+    { id: 'end', name: '滿意度填寫', extra: true }
+  ];
+  window.ERAS_EDU_STAGES = window.ERAS_STAGES.filter(function (s) { return !s.extra; });
+
+  var G = {
+    intro: ['welcome'],
+    g1: ['history', 'meds', 'med_anticoag', 'med_diabetes', 'med_bp', 'resp', 'nutrition', 'exam'],
+    g2: ['ponv', 'intraop', 'discomfort'],
+    g3: ['pain_intro', 'pain_assess', 'pain_mild', 'pain_moderate', 'pain_severe'],
+    g4: ['fasting', 'fasting_clear', 'fasting_violation', 'surgery_day', 'identity'],
+    g5: ['postop_care', 'rehab', 'dizzy', 'weight_bearing', 'walker', 'cpm', 'fall_prevention', 'discharge', 'home_rehab', 'warning_signs'],
+    end: ['closing']
+  };
+  var order = [];
+  Object.keys(G).forEach(function (g) { G[g].forEach(function (k) { if (N[k]) { N[k].stage = g; order.push(k); } }); });
+  window.ERAS_ORDER = order;
+  /* 主線順序：依段落重新串接（分支項目看完後回到原本主線的下一項） */
+  var mains = order.filter(function (k) { return N[k].main; });
+  function nextMain(k) { var i = mains.indexOf(k); return i >= 0 ? mains[i + 1] : null; }
+  mains.forEach(function (k) {
+    var old = N[k].next, nx = nextMain(k);
+    N[k].next = nx;
+    (N[k].options || []).forEach(function (o) { if (o.primary || o.target === old) o.target = nx; });
+  });
+  /* 分支項目：「回到主線」改為回到所屬主線項目的下一項 */
+  var backTo = { med_anticoag: 'meds', med_diabetes: 'meds', med_bp: 'meds', fasting_clear: 'fasting', fasting_violation: 'fasting',
+                 pain_mild: 'pain_assess', pain_moderate: 'pain_assess', pain_severe: 'pain_assess', dizzy: 'rehab' };
+  Object.keys(backTo).forEach(function (b) {
+    var nx = N[backTo[b]].next;
+    (N[b].options || []).forEach(function (o) { if (o.primary) { o.target = nx; o.label = '回到主線，繼續：' + N[nx].title.split('：')[0]; } });
+  });
+  /* 頭暈分支的「回到復健運動」保留 */
+  (N.dizzy.options || []).forEach(function (o) { if (!o.primary) o.target = 'rehab'; });
+  /* 一段之內不再逐項打勾（保留原清單供團隊端參考） */
+  Object.keys(N).forEach(function (k) { if (N[k].checklist) { N[k].selfCheck = N[k].checklist; delete N[k].checklist; } });
+
+  /* 內容補充（個管師列出的段落重點） */
+  N.history.title = '過敏史、病史與噁心嘔吐經驗要先說';
+  N.history.corePoint = '請主動告訴麻醉醫師：藥物或食物過敏、以前麻醉後是否噁心嘔吐，以及過去病史、手術史和家族史（例如家人麻醉時是否發生過不良反應）。';
+  N.surgery_day.corePoint = '手術前請依護理師指導，用肥皂或含抗菌劑的沐浴乳洗澡，降低傷口感染。手術當日請更換病人服，取下假牙、飾品等金屬物品，並卸除指甲油。術前用藥請依麻醉科醫師的指示服用或暫停。接近手術時間時，工作人員會協助您前往手術室。';
+  N.fasting.script = N.fasting.script.replace('請在右側輸入手術時間', '請在下方輸入手術時間');
+  N.discharge.survey = false;
+  N.welcome.corePoint = N.welcome.corePoint.replace('接下來會依序說明：術前準備、麻醉、疼痛控制、早期活動與出院後追蹤。', '接下來分五段說明：門診麻醉評估、麻醉進階照護方法、多模式止痛方式、術前準備、術後復健配合，最後填寫滿意度。');
+  N.closing.title = '滿意度填寫與結語';
+})();
 /* 圖卡與影片加上版本號：檔案更新後，避免手機或瀏覽器沿用舊的快取檔案。更新圖檔或影片時請把 ASSET_V 改成新的值 */
 (function () {
-  var ASSET_V = 'r20261209a';
+  var ASSET_V = 'r20261210e';
   Object.keys(window.ERAS_NODES).forEach(function (k) {
     var n = window.ERAS_NODES[k];
     if (n.videos) n.videos = n.videos.map(function (v) { return v.split('?')[0] + '?v=' + ASSET_V; });

@@ -14,25 +14,13 @@
   var KEY = 'eras_teachback_v1';
   var CFG = window.ERAS_CONFIG || {}, STAGES = window.ERAS_EDU_STAGES || [];
   var PENDING = '（待訂：專家內容效度審查後填入）';
-  var Q1 = {
-    s1: '手術前為什麼需要禁食禁飲？',
-    s2: '進入手術室後大概會經歷哪些流程？',
-    s3: '您知道有哪些止痛方式可以選擇嗎？如果術後疼痛，您可以如何告訴醫護人員？',
-    s4: '術後早期下床與使用助行器時需要注意什麼？',
-    s5: '出院後出現哪些情形需要回診或求助？'
-  };
-  var Q23 = { /* 草案：待 CVI */
-    s1: ['手術前需要主動告訴醫護人員哪些用藥或身體狀況？', '手術前您可以先做哪些準備，幫助術後恢復？'],
-    s2: ['為什麼醫護人員會多次核對您的身分與手術部位？', '手術中或麻醉醒來時，如果覺得冷、噁心、疼痛或其他不舒服，您可以怎麼做？'],
-    s3: ['請用 0～10 分說說看，疼痛幾分時要告訴護理師？出現哪些情形要立即求助？', '為什麼術後要把疼痛控制好？'],
-    s4: ['在床上可以做什麼運動預防血栓？請示範一次。', '您的負重指示是什麼？下床時如何預防跌倒？'],
-    s5: ['回家後每天要做哪些復健運動？運動時要注意什麼？', '傷口要怎麼照顧？什麼時候回診？']
-  };
+  /* 2026-12-10 依個管師試用建議改為五個衛教段落（門診麻醉評估、麻醉進階照護方法、多模式止痛方式、術前準備、術後復健配合），
+     題目來自 nodes.js 各段落的 tb：[題目, 'proposal'＝沿用 11/19 計畫書所列核心問題]；其餘為草案，待 CVI。 */
   var ITEMS = [];
   STAGES.forEach(function (s) {
-    [1, 2, 3].forEach(function (n) {
-      var t = n === 1 ? Q1[s.id] : (Q23[s.id] || [])[n - 2];
-      ITEMS.push({ id: s.id + '_' + n, stage: s.id, no: n, text: t || PENDING, pending: !t, draft: n !== 1 && !!t });
+    [0, 1, 2].forEach(function (i) {
+      var q = (s.tb || [])[i];
+      ITEMS.push({ id: s.id + '_' + (i + 1), stage: s.id, no: i + 1, text: q ? q[0] : PENDING, pending: !q, draft: !!q && q[1] !== 'proposal' });
     });
   });
   var RESULTS = ['已理解', '部分理解', '尚未理解', '未評估'];
@@ -73,8 +61,8 @@
       var at = new Date().toISOString(), res = {};
       ITEMS.forEach(function (x, i) {
         var f = i % 5 === 3 ? '部分理解' : (i === 14 ? '未評估' : '已理解');
-        res[x.id] = { first: { result: f, note: f === '未評估' ? '模擬：病人疲倦，改日評估' : '', at: at, by: 'ERAS 個管師' } };
-        if (f === '部分理解') res[x.id].second = { result: '已理解', note: '', at: at, by: 'ERAS 個管師' };
+        res[x.id] = { first: { result: f, note: f === '未評估' ? '模擬：病人疲倦，改日評估' : '', at: at, by: '術後加速康復個管師' } };
+        if (f === '部分理解') res[x.id].second = { result: '已理解', note: '', at: at, by: '術後加速康復個管師' };
       });
       a.SIM0001 = { studyId: 'E001（模擬）', items: res, simulated: true };
       save(a);
@@ -103,8 +91,8 @@
   function render(mrn) {
     box.innerHTML = '';
     var r = T.get(mrn), sm = T.summary(mrn);
-    box.appendChild(el('h3', 'sec-h', 'Teach-back 理解查核表（ERAS 個管師）'));
-    box.appendChild(el('p', 'hint', '各衛教階段完成後，請病人（必要時含主要照顧者）以自己的話說明，依判準評為已理解、部分理解或尚未理解。部分理解或尚未理解者，以標準化補充說明並提供再次觀看後，填寫「再次評估」。無法評估者選「未評估」並填寫原因。病人在 App 內的自我檢核不列入本達成率。教導時請告知病人與家屬：任何時間、不限次數都可以回 App 複習。'));
+    box.appendChild(el('h3', 'sec-h', 'Teach-back 理解查核表（術後加速康復個管師）'));
+    box.appendChild(el('p', 'hint', '每一段看完後（術後加速康復簡介不評），請病人（必要時含主要照顧者）以自己的話說明，依判準評為已理解、部分理解或尚未理解。部分理解或尚未理解者，以標準化補充說明並提供再次觀看後，填寫「再次評估」。無法評估者選「未評估」並填寫原因。病人在 App 內的自我檢核不列入本達成率。教導時請告知病人與家屬：任何時間、不限次數都可以回 App 複習。'));
 
     var idRow = el('div', 'ci-form');
     idRow.appendChild(el('span', 'ci-time-label', '研究編號'));
@@ -124,13 +112,13 @@
 
     var wrap = el('div', 'table-wrap'); var tbl = el('table', 'grid tb-table');
     var thead = el('thead'); var hr = el('tr');
-    ['階段', '核心確認項目', '首次評估', '再次評估', '未評估原因／備註', '紀錄'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    ['段落', '核心確認項目', '首次評估', '再次評估', '未評估原因／備註', '紀錄'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
     thead.appendChild(hr); tbl.appendChild(thead);
     var tb = el('tbody');
     STAGES.forEach(function (s, si) {
       ITEMS.filter(function (x) { return x.stage === s.id; }).forEach(function (x, i) {
         var it = r.items[x.id] || {}, tr = el('tr');
-        if (i === 0) { var c = el('td', 'tb-stage', '第' + '一二三四五'[si] + '階段\n' + s.name); c.rowSpan = 3; tr.appendChild(c); }
+        if (i === 0) { var c = el('td', 'tb-stage', '第' + '一二三四五'[si] + '段\n' + s.name); c.rowSpan = 3; tr.appendChild(c); }
         tr.appendChild(el('td', 'wrap' + (x.pending ? ' tb-pending' : ''), x.no + '. ' + x.text + (x.draft ? '（草案，待 CVI）' : '')));
         var f = sel(it.first && it.first.result), needSecond = function () { return f.value === '部分理解' || f.value === '尚未理解'; };
         var sc = sel(it.second && it.second.result, !needSecond());

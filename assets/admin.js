@@ -26,7 +26,7 @@
   $('modeBanner').textContent = CFG.demo
     ? '展示版：資料皆為模擬，只存在您這台裝置的瀏覽器。'
     : CFG.cloudUrl
-    ? '資料來源：ERAS 後台（Google 試算表），連線中…'
+    ? '資料來源：術後加速康復後台（Google 試算表），連線中…'
     : '尚未設定後台：只顯示「這台裝置」上的紀錄。正式上線需接院內伺服器，才能彙整所有病人與所有職類的紀錄。';
 
   /* 分頁 */
@@ -212,8 +212,8 @@
       done('請按 Ctrl+C 複製下方內容');
     }
   }
-  $('btnCsvSum').addEventListener('click', function () { csv(sumRows(), 'ERAS衛教觀看總表_' + stamp() + '.csv'); });
-  $('btnCsvDetail').addEventListener('click', function () { csv(detailRows(), 'ERAS衛教觀看明細_' + stamp() + '.csv'); });
+  $('btnCsvSum').addEventListener('click', function () { csv(sumRows(), '術後加速康復衛教觀看總表_' + stamp() + '.csv'); });
+  $('btnCsvDetail').addEventListener('click', function () { csv(detailRows(), '術後加速康復衛教觀看明細_' + stamp() + '.csv'); });
   $('btnCopySum').addEventListener('click', function () { copyRows(sumRows(), this); });
   $('btnCopyDetail').addEventListener('click', function () { copyRows(detailRows(), this); });
 

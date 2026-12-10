@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>人工膝關節置換ERAS影音衛教個管師</title>
-  <link rel="stylesheet" href="assets/app.css?v=r20261209a" />
+  <title>人工膝關節置換術後加速康復影音衛教個管師</title>
+  <link rel="stylesheet" href="assets/app.css?v=r20261210e" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#134e4a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="ERAS 膝衛教" />
+  <meta name="apple-mobile-web-app-title" content="加速康復膝衛教" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
 </head>
 <body>
   <!-- 登入 -->
   <div id="loginOverlay" class="overlay">
-    <a class="team-link team-link-corner" href="team.html" title="ERAS 團隊各職類登入">ERAS團隊</a>
+    <a class="team-link team-link-corner" href="team.html" title="術後加速康復團隊各職類登入">術後加速康復團隊</a>
     <form class="login" id="loginForm" autocomplete="off" novalidate>
-      <h1>人工膝關節置換ERAS影音衛教個管師</h1>
+      <h1>人工膝關節置換術後加速康復影音衛教個管師</h1>
       <p class="sub login-sub">請輸入<b>姓名</b>和<b>病歷號</b>就可以開始。<br>家屬可以幫忙操作，請陪長輩一起看。</p>
       <div class="field">
         <label for="inName">姓名</label>
@@ -46,10 +46,10 @@
     <div class="remind-box onboard-box">
       <div class="done-h" id="onboardH">歡迎！</div>
       <ol class="onboard-steps">
-        <li><b>這是什麼？</b><span>這是膝關節手術前後要知道的事。<br>「ERAS」就是<b>讓您開完刀恢復得更快、更安全</b>的照護方式。</span></li>
+        <li><b>這是什麼？</b><span>這是膝關節手術前後要知道的事。<br>「術後加速康復」就是<b>讓您開完刀恢復得更快、更安全</b>的照護方式。</span></li>
         <li><b>① 看影片</b><span>影片會自己播放。沒聽清楚，按「⏪ 倒退」再聽一次。</span></li>
-        <li><b>② 打勾</b><span>看完後，往下把「看懂了」的項目打勾。</span></li>
-        <li><b>③ 下一項</b><span>打勾後按「下一步」。</span></li>
+        <li><b>② 一段一段看</b><span>同一段的影片會<b>一個接一個自動播放</b>，不用一直按。</span></li>
+        <li><b>③ 和個管師確認</b><span>每一段看完，個管師會問您幾個問題，確認您都懂了。</span></li>
         <li><b>個管師陪您看一次</b><span>全部約 15～20 分鐘，<b>個管師會先帶您看過一次</b>。<br>回家後，<b>不限時間、不限次數</b>，都可以再打開來複習。<br>有問題，按右下角「我有疑問」。</span></li>
       </ol>
       <p class="onboard-pg" id="onboardPg"></p>
@@ -59,10 +59,10 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><span class="brand-full">人工膝關節置換ERAS影音衛教個管師</span><span class="brand-short">ERAS 膝關節衛教</span><small id="whoami"></small></div>
+      <div class="brand"><span class="brand-full">人工膝關節置換術後加速康復影音衛教個管師</span><span class="brand-short">加速康復膝關節衛教</span><small id="whoami"></small></div>
       <div class="tb-actions">
         <button class="tb-btn" id="btnFont" type="button">大字體</button>
-        <a class="team-link hidden" id="lnkAdmin" href="team.html" title="ERAS 團隊各職類登入">ERAS團隊</a>
+        <a class="team-link hidden" id="lnkAdmin" href="team.html" title="術後加速康復團隊各職類登入">術後加速康復團隊</a>
         <button class="tb-logout" id="btnLogout" type="button" title="登出">登出</button>
       </div>
     </div>
@@ -143,7 +143,7 @@
       </div>
 
       <div class="card sv-card hidden" id="surveyCard">
-        <h3>📝 ERAS 病人滿意度調查</h3>
+        <h3>📝術後加速康復病人滿意度調查</h3>
         <p id="svStatus"></p>
         <button type="button" class="btn-wide" id="btnSurvey">開始填寫</button>
       </div>
@@ -161,7 +161,7 @@
     <aside style="display:flex;flex-direction:column;gap:16px">
       <div class="card prog-card" id="progCard">
         <h3>我的學習進度</h3>
-        <p class="ap-note" id="progTip">五個衛教階段；每一項看完影片並完成自我檢核，就會打勾。<b>任何時間、不限次數都可以回來複習。</b></p>
+        <p class="ap-note" id="progTip">分成「術後加速康復簡介」和五個衛教段落；每一項看完就會打勾。<b>任何時間、不限次數都可以回來複習。</b></p>
         <div id="progList" aria-describedby="progTip"></div>
       </div>
       <div class="card ap-card" id="apaisCard">
@@ -215,7 +215,7 @@
             <div class="field"><label for="askWho">提問者</label><select id="askWho" class="ask-select"><option>病人本人</option><option>家屬或照顧者</option></select></div>
             <div class="field"><label for="askTime">方便聯絡時段</label><select id="askTime" class="ask-select"><option>不限</option><option>上午</option><option>下午</option><option>晚上</option></select></div>
           </div>
-          <label class="ask-agree"><input type="checkbox" id="askAgree" /> 我同意 ERAS 個管師以上述電話或 Email 與我聯絡。</label>
+          <label class="ask-agree"><input type="checkbox" id="askAgree" /> 我同意術後加速康復個管師以上述電話或 Email 與我聯絡。</label>
           <div class="err" id="askErr"></div>
           <button type="submit" class="btn-wide">送出問題</button>
         </form>
@@ -269,15 +269,15 @@
     </div>
   </div>
 
-  <script src="assets/nodes.js?v=r20261209a"></script>
-  <script src="assets/store.js?v=r20261209a"></script>
-  <script src="assets/cloud.js?v=r20261209a"></script>
-  <script src="assets/apais.js?v=r20261209a"></script>
-  <script src="assets/narration.js?v=r20261209a"></script>
-  <script src="assets/app.js?v=r20261209a"></script>
-  <script src="assets/questions.js?v=r20261209a"></script>
-  <script src="assets/ask.js?v=r20261209a"></script>
-  <script src="assets/survey.js?v=r20261209a"></script>
-  <script src="assets/install.js?v=r20261209a"></script>
+  <script src="assets/nodes.js?v=r20261210e"></script>
+  <script src="assets/store.js?v=r20261210e"></script>
+  <script src="assets/cloud.js?v=r20261210e"></script>
+  <script src="assets/apais.js?v=r20261210e"></script>
+  <script src="assets/narration.js?v=r20261210e"></script>
+  <script src="assets/app.js?v=r20261210e"></script>
+  <script src="assets/questions.js?v=r20261210e"></script>
+  <script src="assets/ask.js?v=r20261210e"></script>
+  <script src="assets/survey.js?v=r20261210e"></script>
+  <script src="assets/install.js?v=r20261210e"></script>
 </body>
 </html>

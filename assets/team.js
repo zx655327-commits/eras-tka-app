@@ -234,7 +234,7 @@
   function ptSection(m) {
     var p = profOf(m), R = rateOf(m), rows = ptSheet(m), sa = surgAt(p);
     var ci = Store.clinicInfo(m, (Store.listPatients().filter(function (v) { return v.mrn === m; })[0] || {}).clinicDate);
-    var h = '<div class="pt"><h1>人工膝關節置換 ERAS 個案照護執行項目清單</h1><div class="info">' +
+    var h = '<div class="pt"><h1>人工膝關節置換術後加速康復個案照護執行項目清單</h1><div class="info">' +
       '<span>病歷號：<b>' + esc(m) + '</b></span><span>姓名：' + esc(nameOf(m) || '') + '</span>' +
       '<span>手術日期：' + esc(sa ? (p.surgTime ? mdhm(sa) : md(sa)) + '（' + sa.getFullYear() + '）' : '未填') + '</span>' +
       '<span>手術側：' + esc(p.side || '—') + '</span><span>床號：' + esc(p.bed || '—') + '</span>' +
@@ -249,7 +249,7 @@
         '</td><td>' + esc(r.exec) + '</td><td>' + esc(r.by) + '</td><td>' + esc(r.value) + (r.count > 1 ? '（共 ' + r.count + ' 筆，列最新）' : '') +
         '</td><td>' + esc(r.roles) + '</td></tr>';
     });
-    h += '</tbody></table><div class="sign"><span>ERAS 個管師簽名：＿＿＿＿＿＿＿＿</span><span>日期：＿＿＿＿＿＿</span></div></div>';
+    h += '</tbody></table><div class="sign"><span>術後加速康復個管師簽名：＿＿＿＿＿＿＿＿</span><span>日期：＿＿＿＿＿＿</span></div></div>';
     return h;
   }
   function downloadCsv(out, fname) {
@@ -277,7 +277,7 @@
   }
   function jrsWord(ms, fname) {
     var h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-      '<head><meta charset="utf-8"><title>ERAS 個案照護執行項目清單</title><style>' + window.ERAS_JRS.CSS +
+      '<head><meta charset="utf-8"><title>術後加速康復個案照護執行項目清單</title><style>' + window.ERAS_JRS.CSS +
       '@page WordSection1{size:595.3pt 841.9pt;margin:42pt 21pt 42pt 21pt}div.WordSection1{page:WordSection1}' +
       '.jrs{page-break-after:always}</style></head><body><div class="WordSection1">' +
       ms.map(function (m) { return jrsOf(m).html; }).join('') + '</div></body></html>';
@@ -287,19 +287,19 @@
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   function jrsName(m) { var p = profOf(m); return (p.caseNo || m).replace(/[\\/:*?"<>|]/g, '_'); }
-  $('btnJrsPt').addEventListener('click', function () { if (state.mrn) jrsPrint([state.mrn], 'ERAS 執行項目清單_' + jrsName(state.mrn)); });
-  $('btnJrsDocPt').addEventListener('click', function () { if (state.mrn) jrsWord([state.mrn], 'ERAS執行項目清單_' + jrsName(state.mrn) + '.doc'); });
+  $('btnJrsPt').addEventListener('click', function () { if (state.mrn) jrsPrint([state.mrn], '術後加速康復執行項目清單_' + jrsName(state.mrn)); });
+  $('btnJrsDocPt').addEventListener('click', function () { if (state.mrn) jrsWord([state.mrn], '術後加速康復執行項目清單_' + jrsName(state.mrn) + '.doc'); });
   $('btnJrsAll').addEventListener('click', function () {
     var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
-    jrsPrint(ms, 'ERAS 執行項目清單_主責醫院格式_' + ms.length + '位');
+    jrsPrint(ms, '術後加速康復執行項目清單_主責醫院格式_' + ms.length + '位');
   });
   $('btnJrsDocAll').addEventListener('click', function () {
     var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
-    jrsWord(ms, 'ERAS執行項目清單_主責醫院格式_' + ms.length + '位_' + localNow().slice(0, 10) + '.doc');
+    jrsWord(ms, '術後加速康復執行項目清單_主責醫院格式_' + ms.length + '位_' + localNow().slice(0, 10) + '.doc');
   });
 
   $('btnPrintPt').addEventListener('click', function () {
-    if (state.mrn) printDoc('ERAS 執行項目清單_' + state.mrn, ptSection(state.mrn));
+    if (state.mrn) printDoc('術後加速康復執行項目清單_' + state.mrn, ptSection(state.mrn));
   });
   $('btnCsvPt').addEventListener('click', function () {
     var m = state.mrn; if (!m) return;
@@ -308,7 +308,7 @@
       ['清單執行率', (Math.round(R.rate * 1000) / 10) + '%（' + R.done + '/' + R.total + '）'], [],
       ['階段', '照護項目', '狀態', '執行時間', '紀錄職類', '內容', '紀錄筆數', '暫定負責']];
     ptSheet(m).forEach(function (r) { out.push([r.phase, r.label, r.status, r.exec, r.by, r.value, r.count, r.roles]); });
-    downloadCsv(out, 'ERAS執行項目清單_' + m + '_' + localNow().slice(0, 10) + '.csv');
+    downloadCsv(out, '術後加速康復執行項目清單_' + m + '_' + localNow().slice(0, 10) + '.csv');
   });
 
   /* 全部病人：依目前清單（含搜尋條件；取消「只顯示待我填寫」即為全部）一次下載／列印 */
@@ -322,11 +322,11 @@
       var p = profOf(m), R = rateOf(m), nm = nameOf(m), rate = (Math.round(R.rate * 1000) / 10) + '%', ok = R.rate >= TH ? '已達' : '未達';
       ptSheet(m).forEach(function (r) { out.push([m, nm, p.surgDate || '', p.surgTime || '', p.side || '', p.bed || '', rate, ok, r.phase, r.label, r.status, r.exec, r.by, r.value, r.count, r.roles]); });
     });
-    downloadCsv(out, 'ERAS執行項目清單_全部' + ms.length + '位_' + localNow().slice(0, 10) + '.csv');
+    downloadCsv(out, '術後加速康復執行項目清單_全部' + ms.length + '位_' + localNow().slice(0, 10) + '.csv');
   });
   $('btnPrintAll').addEventListener('click', function () {
     var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
-    printDoc('ERAS 執行項目清單_全部' + ms.length + '位', ms.map(ptSection).join(''));
+    printDoc('術後加速康復執行項目清單_全部' + ms.length + '位', ms.map(ptSection).join(''));
   });
 
   /* ───────── 收案中的病人清單 ───────── */
@@ -399,7 +399,7 @@
     var noSurg = real.filter(function (m) { return !loadProf()[m] || !loadProf()[m].surgDate; });
     groups.push({ t: '手術日期未填', n: noSurg.length, mrns: noSurg });
     var low = real.filter(function (m) { return rateOf(m).rate < TH; });
-    groups.push({ t: 'ERAS 清單執行率未達 60%', n: low.length, mrns: low });
+    groups.push({ t: '術後加速康復清單執行率未達 60%', n: low.length, mrns: low });
     /* teach-back 與滿意度問卷要等到該做的時候才列入：
        teach-back＝已到手術日（術前衛教應已完成）；滿意度＝術後第 2 天起（出院前填寫） */
     var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -515,9 +515,9 @@
         card.appendChild(qi);
       }
     }
-    $('careHead').textContent = state.role.name + '｜ERAS 個案照護執行項目';
+    $('careHead').textContent = state.role.name + '｜術後加速康復個案照護執行項目';
     var sc = $('careScopeWrap'); if (sc) sc.classList.toggle('hidden', !!state.role.admin);
-    if (ROLE_GROUP[state.role.id]) $('careHead').textContent = '麻醉團隊（麻醉科醫師＋麻醉專科護理師）｜ERAS 個案照護執行項目';
+    if (ROLE_GROUP[state.role.id]) $('careHead').textContent = '麻醉團隊（麻醉科醫師＋麻醉專科護理師）｜術後加速康復個案照護執行項目';
     renderItems();
     renderTimeline();
     /* 只負責 1～2 項的職類（物理治療師、營養師、藥師）：收合執行率與說明，直接看到要填的項目 */
@@ -559,7 +559,7 @@
     var h = document.createElement('div'); h.className = 'rate-main';
     var v = document.createElement('span'); v.className = 'rate-v'; v.textContent = pct + '%';
     var l = document.createElement('span'); l.className = 'rate-l';
-    l.textContent = 'ERAS 執行項目清單執行率｜已執行 ' + R.done + ' / ' + R.total + ' 項（已紀錄 ' + R.recorded + ' 項）';
+    l.textContent = '術後加速康復執行項目清單執行率｜已執行 ' + R.done + ' / ' + R.total + ' 項（已紀錄 ' + R.recorded + ' 項）';
     var b = document.createElement('span'); b.className = 'pill ' + (R.rate >= TH ? 'ok' : 'pend');
     b.textContent = R.rate >= TH ? '已達支付規範 60%' : '未達 60%';
     h.appendChild(v); h.appendChild(l); h.appendChild(b); box.appendChild(h);
@@ -676,7 +676,7 @@
     }
     if (it.notify) {
       var nh = document.createElement('p'); nh.className = 'hint'; nh.style.margin = '6px 0 0';
-      nh.textContent = '勾選已執行並儲存後，會發出「ERAS 個案收案通知」給各職類（病歷號、姓名、手術部位、手術醫師）。';
+      nh.textContent = '勾選已執行並儲存後，會發出「術後加速康復個案收案通知」給各職類（病歷號、姓名、手術部位、手術醫師）。';
       form.appendChild(nh);
     }
     /* 填了某時間點的分數（例如「POD2 疼痛」）→ 自動勾選該時間點（POD2） */

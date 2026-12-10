@@ -20,7 +20,7 @@
 
   var PHASES = [
     { name: '門診', color: '#D9E1F3', count: '住院前已完成項目數(寫於右欄)', rows: [
-      R('op1', '1.醫師說明 ERAS 療程', [B('說明解釋', ['說明解釋']), B('手術風險評估', ['手術風險評估'])]),
+      R('op1', '1.醫師說明術後加速康復療程', [B('說明解釋', ['說明解釋']), B('手術風險評估', ['手術風險評估'])]),
       R('op2', '2.ERAS 個管師教育與諮詢', [B('完成說明流程', ['完成說明流程'])]),
       R('op3', '3.術前心肺功能評估', [B('CxR', ['CxR']), B('EKG', ['EKG'])]),
       R('op4', '4.術前檢驗', [B('CBC、BCS、PT、PTT、Albumin、HbA1C、UA、HIV', ['CBC、BCS、PT、PTT、Albumin、HbA1C'])]),
@@ -121,7 +121,7 @@
     var H1 = 'vertical-align:middle;height:58pt;';
     var head =
       '<tr>' + td('全民健保<br>術後加速康復推廣計畫', H1 + 'text-align:center;') +
-      td('關節置換<br>ERAS 個案照護執行項目清單', H1 + 'text-align:center;font-size:16pt;font-weight:bold;') +
+      td('關節置換<br>術後加速康復個案照護執行項目清單', H1 + 'text-align:center;font-size:16pt;font-weight:bold;') +
       td(esc(hosp) + '<br>醫院簡碼：' + esc(code), H1) + '</tr>' +
       '<tr>' + td('案件號:' + esc(info.caseNo) + '<br>出生年月日(西元):' + esc(ymd(info.dob)) + '<br>性別:' + esc(info.sex), GRAY) +
       td('門診日期(西元):' + esc(ymd(info.clinicDate)) + ' 手術健保碼:' + esc(info.nhiCode) +
@@ -140,10 +140,10 @@
       body += '<tr>' + td(esc(p.count), GRAY) + td(String(n), GRAY) + td('') + '</tr>';
     });
     var rate = Math.round(done / TOTAL * 1000) / 10;
-    body += '<tr>' + td('◎ERAS 執行率', 'text-align:center;text-decoration:underline;background:#6FAC46;color:#fff;', 'colspan="3"') + '</tr>' +
+    body += '<tr>' + td('◎術後加速康復執行率', 'text-align:center;text-decoration:underline;background:#6FAC46;color:#fff;', 'colspan="3"') + '</tr>' +
       '<tr>' + td(rate + '%（' + done + '/' + TOTAL + '）', 'padding-left:30%;', 'colspan="3"') + '</tr>';
     return { done: done, total: TOTAL, rate: rate,
-      html: '<div class="jrs"><p style="font-size:14pt;font-weight:bold;margin:0 0 6pt;' + FONT + '">附件五、全民健保術後加速康復推廣計畫 ERAS個案照護執行項目清單</p>' +
+      html: '<div class="jrs"><p style="font-size:14pt;font-weight:bold;margin:0 0 6pt;' + FONT + '">附件五、全民健保術後加速康復推廣計畫個案照護執行項目清單</p>' +
         '<table border="1" cellspacing="0" cellpadding="3" width="100%" style="width:100%;border-collapse:collapse;table-layout:fixed">' +
         '<colgroup><col width="27%"><col width="49%"><col width="24%"></colgroup><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' };
   }

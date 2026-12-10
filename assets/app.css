@@ -426,3 +426,10 @@ body{padding-bottom:90px}
 .voice-card { min-height: 0; overflow: hidden; }
 .voice-card .label { flex: none; }
 .voice-card #voiceText { flex: 0 1 auto; margin: auto 0; min-height: 0; max-height: none; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px; scroll-padding: 8px; }
+/* 2026-12-10 段落完成視窗：本段 teach-back 題目 */
+.seg-tb { text-align: left; margin: 10px 0 6px; padding-left: 1.4em; line-height: 1.65; font-size: 1.05em; }
+.seg-tb li { margin: 4px 0; }
+.seg-note { font-size: .9em; color: var(--muted, #64748b); margin: 4px 0 10px; }
+#segOverlay { align-items: flex-start; overflow-y: auto; padding: 12px; }
+#segOverlay .remind-box { margin: auto; max-height: none; }
+#segOverlay .done-h { font-size: 1.25em; line-height: 1.4; }

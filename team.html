@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>ERAS 團隊登入</title>
-  <link rel="stylesheet" href="assets/app.css?v=r20261209a" />
-  <link rel="stylesheet" href="assets/admin.css?v=r20261209a" />
+  <title>術後加速康復團隊登入</title>
+  <link rel="stylesheet" href="assets/app.css?v=r20261210e" />
+  <link rel="stylesheet" href="assets/admin.css?v=r20261210e" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#134e4a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="ERAS 膝衛教" />
+  <meta name="apple-mobile-web-app-title" content="加速康復膝衛教" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
 </head>
 <body class="admin-root">
   <div id="pinOverlay" class="overlay">
     <form class="login" id="pinForm" autocomplete="off">
-      <h1>ERAS 團隊登入</h1>
+      <h1>術後加速康復團隊登入</h1>
       <p class="sub">請選擇您的職類，並輸入該職類的專屬密碼</p>
       <div class="field"><label for="role">職類</label><select id="role" class="select"></select></div>
       <div class="field"><label for="pin">密碼</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" /></div>
@@ -31,7 +31,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">ERAS 團隊<small id="whoRole">人工膝關節置換 ERAS 照護紀錄</small></div>
+      <div class="brand">術後加速康復團隊<small id="whoRole">人工膝關節置換術後加速康復照護紀錄</small></div>
       <a class="tb-btn hidden" id="lnkPatient" href="index.html" style="text-decoration:none">開啟病人端</a>
       <button class="tb-btn" id="btnTeamLogout" type="button">登出</button>
     </div>
@@ -94,7 +94,7 @@
         <div class="card rate-card" id="careRate"></div>
         <div class="card hidden" id="tbCard"></div>
         <h3 class="sec-h" id="careHead"></h3>
-        <p class="hint">項目依健保署「術後加速康復推廣計畫」附件七關節置換術執行項目清單（115/8/4 修正）。各項目的負責職類為暫定分工，待 ERAS 團隊確認。每次儲存都會留下一筆紀錄並顯示執行時間；執行率以每個項目最新一筆紀錄計算。</p>
+        <p class="hint">項目依健保署「術後加速康復推廣計畫」附件七關節置換術執行項目清單（115/8/4 修正）。各項目的負責職類為暫定分工，待術後加速康復團隊確認。每次儲存都會留下一筆紀錄並顯示執行時間；執行率以每個項目最新一筆紀錄計算。</p>
         <label class="scope hidden" id="careScopeWrap"><input type="checkbox" id="careScope" /> 顯示全部項目（代其他職類登錄）</label>
         <div id="careItems"></div>
         <div class="save-bar hidden" id="saveBar">
@@ -159,7 +159,7 @@
         <button type="button" class="btn ghost" id="btnCopySv">複製問卷結果（可貼到 Excel）</button>
       </div>
       <textarea id="copyBoxSv" class="copybox hidden" rows="5" readonly aria-label="複製內容"></textarea>
-      <p class="hint">題目照院內現行「術後加速康復療程(ERAS)病人滿意度調查表」。網頁計分：非常滿意 5、滿意 4、普通 3、不滿意 2、非常不滿意 1（原表未定分數，為網頁設定）；第 16 題只有第 15 題答「有」的病人作答，不列入平均。病人送出後，照護清單「出院當天 4.出院病人滿意度」會自動記為已執行。</p>
+      <p class="hint">題目照院內現行「術後加速康復療程病人滿意度調查表」。網頁計分：非常滿意 5、滿意 4、普通 3、不滿意 2、非常不滿意 1（原表未定分數，為網頁設定）；第 16 題只有第 15 題答「有」的病人作答，不列入平均。病人送出後，照護清單「出院當天 4.出院病人滿意度」會自動記為已執行。</p>
       <h3 class="sec-h" style="margin-top:4px">各題統計</h3>
       <div class="table-wrap" style="margin-bottom:16px">
         <table class="grid" id="tblSvSum">
@@ -185,7 +185,7 @@
         <button type="button" class="btn ghost" id="btnCopyCare">複製照護紀錄（可貼到 Excel）</button>
       </div>
       <textarea id="copyBoxCare" class="copybox hidden" rows="5" readonly aria-label="複製內容"></textarea>
-      <h3 class="sec-h" style="margin-top:4px">各病人 ERAS 清單執行率</h3>
+      <h3 class="sec-h" style="margin-top:4px">各病人術後加速康復清單執行率</h3>
       <div class="table-wrap" style="margin-bottom:16px">
         <table class="grid" id="tblRate">
           <thead><tr><th>病歷號</th><th class="num">已紀錄項目</th><th class="num">已執行項目</th><th class="num">執行率</th><th>支付規範（≥60%）</th></tr></thead>
@@ -247,7 +247,7 @@
 
     <!-- 內容審核 -->
     <section class="pane hidden" id="pane-review">
-      <p class="lead">標示「待確認」的項目需請麻醉科、骨科或藥劑部確認後才能正式上線。<span class="rev">紅字粗體＝2026-11-28 依健保 ERAS 推廣計畫附件七新增或修改的內容。</span></p>
+      <p class="lead">標示「待確認」的項目需請麻醉科、骨科或藥劑部確認後才能正式上線。<span class="rev">紅字粗體＝2026-11-28 依健保術後加速康復推廣計畫附件七新增或修改的內容。</span></p>
       <div class="table-wrap">
         <table class="grid" id="tblReview">
           <thead><tr><th>階段</th><th>項目</th><th>類型</th><th>影片</th><th>審核狀態</th></tr></thead>
@@ -261,7 +261,7 @@
       <p class="lead">病人端網址（上線後請改成正式網址）：</p>
       <div class="toolbar"><input type="url" id="shareUrl" style="flex:1;min-width:260px" /><button type="button" class="btn" id="btnCopy">複製網址</button></div>
       <div id="qr" class="qr"></div>
-      <p class="hint">QR Code 只包含網址，不含任何病人資料。病人掃碼後，需自行輸入姓名與病歷號（門診日期不再由病人輸入，自動記錄為第一次登入當天）。病人開始輸入病歷號後，登入頁右上角「ERAS團隊」按鈕會鎖住；團隊人員請在病歷號欄空白時點選，或直接開啟 team.html。</p>
+      <p class="hint">QR Code 只包含網址，不含任何病人資料。病人掃碼後，需自行輸入姓名與病歷號（門診日期不再由病人輸入，自動記錄為第一次登入當天）。病人開始輸入病歷號後，登入頁右上角「術後加速康復團隊」按鈕會鎖住；團隊人員請在病歷號欄空白時點選，或直接開啟 team.html。</p>
     </section>
 
     <!-- 研究資料（依研究編號匯出） -->
@@ -311,35 +311,35 @@
           <tr><td>總觀看時間</td><td>同一位病人所有項目「觀看時間」的加總。</td><td>由上述欄位計算</td></tr>
           <tr><td>主要項目已看</td><td>主線項目中觀看次數 ≥ 1 的項目數，除以主線項目總數。補充說明（分流）項目不列入分母。</td><td>由上述欄位計算</td></tr>
           <tr><td>主要項目已完成</td><td>主線項目中「完成」的項目數 ÷ 主線項目總數。完成＝影片播放到最後（多段影片須播完最後一段；影片無法播放時，聽完文字朗讀或停留閱讀達規定秒數視同看完；無影片項目須聽完朗讀，或停留閱讀依字數 12～60 秒）<b>且</b>該項目「理解自我檢核」全部打勾（病人自評，非醫護人員評核，不列入衛教理解達成率）。檢核表要等上述條件達成才能勾選；病人可逐項勾選，或按「以上 N 項我都了解了」一次勾完；取消任一勾選即恢復為未完成。</td><td>病人端影片播放結束事件、理解自我檢核勾選</td></tr>
-          <tr><td>衛教理解達成率</td><td>依 11/19 論文計畫書：ERAS 個管師以 teach-back 理解查核表評估五個衛教階段各 3 項、共 15 項核心確認項目，各項評為已理解、部分理解、尚未理解或未評估（須記錄原因）。<b>首次通過率</b>＝首次評為「已理解」項目數 ÷ 15 × 100%；<b>再次衛教後達成率</b>＝最後一次評為「已理解」項目數 ÷ 15 × 100%。未評估項目不視為已理解，也不自分母排除，另列數量與原因。病人在 App 內的勾選式自我檢核不列入。</td><td>團隊端「照護紀錄」頁之 Teach-back 理解查核表（個管師）</td></tr>
+          <tr><td>衛教理解達成率</td><td>依 11/19 論文計畫書：術後加速康復個管師以 teach-back 理解查核表評估五個衛教階段各 3 項、共 15 項核心確認項目，各項評為已理解、部分理解、尚未理解或未評估（須記錄原因）。<b>首次通過率</b>＝首次評為「已理解」項目數 ÷ 15 × 100%；<b>再次衛教後達成率</b>＝最後一次評為「已理解」項目數 ÷ 15 × 100%。未評估項目不視為已理解，也不自分母排除，另列數量與原因。病人在 App 內的勾選式自我檢核不列入。</td><td>團隊端「照護紀錄」頁之 Teach-back 理解查核表（個管師）</td></tr>
           <tr><td>App 使用情形</td><td>T0 至 T1 期間：五個衛教階段（不含開場、結語）各自的影片播放次數（影片從頭開始播放即計 1 次）、觀看日期數、首次與最後觀看時間、完成之主要項目數與完成之衛教階段數（該階段主要項目全部完成；開場、結語不列入）。<b>再次衛教（自主複習）次數</b>：教導病人或家屬於任何時間、不限次數回 App 複習；T0 至 T1 期間各衛教項目第 2 次以後的觀看各計 1 次（有影片的項目以影片從頭播放次數計，無影片的項目以進入次數計），另列複習日數（首次觀看日以外的觀看日數）。teach-back 的「再次評估項目數」另列，不與自主複習混用。</td><td>病人端播放紀錄、teach-back 查核表</td></tr>
-          <tr><td>ERAS 清單執行率</td><td>每個項目取最新一筆紀錄，狀態為「已執行」的項目數 ÷ 清單項目總數（關節置換術 47 項）。尚未紀錄的項目視為未執行。健保支付規範要求達 60% 以上；官方是否排除「不適用」項目，待確認。</td><td>ERAS 團隊照護紀錄</td></tr>
-          <tr><td>滿意度平均分數</td><td>院內現行 ERAS 病人滿意度調查表，非常滿意 5 分～非常不滿意 1 分（網頁設定）。各題平均＝分數加總 ÷ 該題填答人數；「滿意＋非常滿意」比率＝選這兩項的人數 ÷ 該題填答人數。第 16 題僅曾有手術經驗者作答。每位病人（病歷號）保留最後一次填寫的答案。</td><td>病人端出院滿意度問卷</td></tr>
+          <tr><td>術後加速康復清單執行率</td><td>每個項目取最新一筆紀錄，狀態為「已執行」的項目數 ÷ 清單項目總數（關節置換術 47 項）。尚未紀錄的項目視為未執行。健保支付規範要求達 60% 以上；官方是否排除「不適用」項目，待確認。</td><td>術後加速康復團隊照護紀錄</td></tr>
+          <tr><td>滿意度平均分數</td><td>院內現行術後加速康復病人滿意度調查表，非常滿意 5 分～非常不滿意 1 分（網頁設定）。各題平均＝分數加總 ÷ 該題填答人數；「滿意＋非常滿意」比率＝選這兩項的人數 ÷ 該題填答人數。第 16 題僅曾有手術經驗者作答。每位病人（病歷號）保留最後一次填寫的答案。</td><td>病人端出院滿意度問卷</td></tr>
           <tr id="defApais"><td>APAIS 焦慮／資訊需求分數</td><td>Amsterdam Preoperative Anxiety and Information Scale（Moerman et al., 1996）；中文題目採 Wu et al.（2020）。焦慮＝第 1、2、4、5 題加總（4–20），≥ 11 分為術前焦慮；資訊需求＝第 3、6 題加總（2–10）。時間點：門診後・衛教前（T1，前測，須於觀看任何衛教影片前完成）、手術前（T2）。焦慮總分與資訊需求分數於送出時計算並儲存。統計以該時間點有完整 6 題的填答者為分母。</td><td>病人端 APAIS 量表</td></tr>
-          <tr><td>同一位病人</td><td>病歷號相同即視為同一位病人，多次登入（含不同日期、不同手機）的紀錄會累加。「門診日期」自 2026-11-28 起不再由病人輸入：App 先記為該病歷號<b>第一次登入 App 的日期</b>並標示「待確認」，由 ERAS 個管師在「觀看紀錄」→ 病人明細，依病歷核對後按「確認門診日期」。確認後，各頁面與 CSV 一律使用確認的門診日期（CSV 另有「門診日期已確認」欄）；研究分析（T0）請只採用已確認者。每次使用 App 的日期另記於 clinicDates。</td><td>登入資料</td></tr>
+          <tr><td>同一位病人</td><td>病歷號相同即視為同一位病人，多次登入（含不同日期、不同手機）的紀錄會累加。「門診日期」自 2026-11-28 起不再由病人輸入：App 先記為該病歷號<b>第一次登入 App 的日期</b>並標示「待確認」，由術後加速康復個管師在「觀看紀錄」→ 病人明細，依病歷核對後按「確認門診日期」。確認後，各頁面與 CSV 一律使用確認的門診日期（CSV 另有「門診日期已確認」欄）；研究分析（T0）請只採用已確認者。每次使用 App 的日期另記於 clinicDates。</td><td>登入資料</td></tr>
         </tbody>
       </table>
     </section>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="assets/nodes.js?v=r20261209a"></script>
-  <script src="assets/store.js?v=r20261209a"></script>
-  <script src="assets/cloud.js?v=r20261209a"></script>
-  <script src="assets/care_items.js?v=r20261209a"></script>
-  <script src="assets/questions.js?v=r20261209a"></script>
-  <script src="assets/notices.js?v=r20261209a"></script>
-  <script src="assets/jrs_form.js?v=r20261209a"></script>
-  <script src="assets/team.js?v=r20261209a"></script>
-  <script src="assets/teachback.js?v=r20261209a"></script>
-  <script src="assets/research.js?v=r20261209a"></script>
-  <script src="assets/qadmin.js?v=r20261209a"></script>
-  <script src="assets/survey.js?v=r20261209a"></script>
-  <script src="assets/sadmin.js?v=r20261209a"></script>
-  <script src="assets/apais.js?v=r20261209a"></script>
-  <script src="assets/apadmin.js?v=r20261209a"></script>
-  <script src="assets/admin.js?v=r20261209a"></script>
-  <script src="assets/accounts.js?v=r20261209a"></script>
-  <script src="assets/install.js?v=r20261209a"></script>
+  <script src="assets/nodes.js?v=r20261210e"></script>
+  <script src="assets/store.js?v=r20261210e"></script>
+  <script src="assets/cloud.js?v=r20261210e"></script>
+  <script src="assets/care_items.js?v=r20261210e"></script>
+  <script src="assets/questions.js?v=r20261210e"></script>
+  <script src="assets/notices.js?v=r20261210e"></script>
+  <script src="assets/jrs_form.js?v=r20261210e"></script>
+  <script src="assets/team.js?v=r20261210e"></script>
+  <script src="assets/teachback.js?v=r20261210e"></script>
+  <script src="assets/research.js?v=r20261210e"></script>
+  <script src="assets/qadmin.js?v=r20261210e"></script>
+  <script src="assets/survey.js?v=r20261210e"></script>
+  <script src="assets/sadmin.js?v=r20261210e"></script>
+  <script src="assets/apais.js?v=r20261210e"></script>
+  <script src="assets/apadmin.js?v=r20261210e"></script>
+  <script src="assets/admin.js?v=r20261210e"></script>
+  <script src="assets/accounts.js?v=r20261210e"></script>
+  <script src="assets/install.js?v=r20261210e"></script>
 </body>
 </html>

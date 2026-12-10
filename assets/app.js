@@ -22,7 +22,7 @@
     $('inMrn').placeholder = anyMrn ? '請輸入病歷號（試用請用自編號碼）' : '請輸入試用病歷號';
     $('privacyNote').innerHTML = anyMrn
       ? '<strong>試用版：</strong>可輸入任何病歷號（英文字母或數字 4～20 碼），例如 12345。紀錄只存在您這台裝置的瀏覽器；請勿輸入真實病人的病歷號。'
-      : '<strong>試用版：</strong>請輸入 ERAS 團隊提供的測試病歷號。紀錄只存在您這台裝置的瀏覽器，請勿輸入真實病人資料。';
+      : '<strong>試用版：</strong>請輸入術後加速康復團隊提供的測試病歷號。紀錄只存在您這台裝置的瀏覽器，請勿輸入真實病人資料。';
   }
   if (CFG.demo && !CFG.trialMrn) {
     $('btnDemo').classList.remove('hidden');
@@ -38,7 +38,7 @@
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (CFG.trialMrn) {
-      if (!anyMrn && $('inMrn').value.trim() !== CFG.trialMrn) { $('loginErr').textContent = '病歷號不正確，試用版請輸入 ERAS 團隊提供的測試病歷號。'; return; }
+      if (!anyMrn && $('inMrn').value.trim() !== CFG.trialMrn) { $('loginErr').textContent = '病歷號不正確，試用版請輸入術後加速康復團隊提供的測試病歷號。'; return; }
       $('inName').value = '測試病人'; $('inDate').value = todayStr();
     }
     /* 病歷號自動整理：去掉空格與減號、全形轉半形、轉大寫（照卡片抄寫常見的差異） */
@@ -239,9 +239,7 @@
     var n = NODES[state.id];
     if (!n.next) return;
     /* 自我檢核未完成時先提醒（不強制，病人可選擇稍後再回來） */
-    var hasUnchecked = pendingTasks(n).some(function (t) { return t.el === 'checkCard'; });
-    if (hasUnchecked && remind('next', function () { goTo(n.next, true, true); })) return;
-    goTo(n.next, true, true);
+    advance(n, n.next);
   });
 
   /* ───────── 畫面 ───────── */
@@ -252,6 +250,11 @@
     $('nodeTag').className = 'tag' + (n.branch ? ' branch' : '');
     $('nodeTitle').textContent = n.title;
     $('nodeCore').textContent = n.corePoint || '';
+    if (n.end) {   /* 結語：還沒全部看完時，不說「恭喜看完」 */
+      var pe = Store.current(), all = ORDER.filter(function (k) { return NODES[k].main && !NODES[k].end; });
+      var left = all.filter(function (k) { return !Store.isDone(pe, k); }).length;
+      if (left) $('nodeCore').textContent = '您還有 ' + left + ' 項沒看完，可以從「我的學習進度」點選繼續看。看完後，請填寫下方的滿意度調查。';
+    }
 
     /* 衛教圖卡（2026-11-28）：放在重點文字下方，點一下放大 */
     var gal = $('nodeImgs');
@@ -311,9 +314,7 @@
       b.textContent = o.label;
       b.addEventListener('click', function () {
         /* 按「繼續」類的主要選項離開本項時，若自我檢核還沒勾完，先提醒（看分支說明則不攔） */
-        var unchecked = o.primary && pendingTasks(n).some(function (t) { return t.el === 'checkCard'; });
-        if (unchecked && remind('next', function () { goTo(o.target, true, true); })) return;
-        goTo(o.target, true, true);
+        if (o.primary) advance(n, o.target); else goTo(o.target, true, true);
       });
       box.appendChild(b);
     });
@@ -340,12 +341,12 @@
 
   function doneBox() {
     var p = Store.current();
-    var watched = ORDER.filter(function (k) { return NODES[k].main && Store.isDone(p, k); }).length;
-    var mains = ORDER.filter(function (k) { return NODES[k].main; }).length;
+    var watched = ORDER.filter(function (k) { return NODES[k].main && !NODES[k].end && Store.isDone(p, k); }).length;
+    var mains = ORDER.filter(function (k) { return NODES[k].main && !NODES[k].end; }).length;
     var d = document.createElement('div');
     d.className = 'done-box card';
-    d.innerHTML = '<div class="big">恭喜完成衛教</div><div>主要項目已完成 <b></b> / ' + mains + ' 項，累計觀看約 <b></b> 分鐘</div>' +
-      '<div style="font-size:.8em;color:var(--muted);margin-top:6px">可從右側目錄重看任何一段；有問題請聯絡個管師。</div>';
+    d.innerHTML = '<div class="big">' + (watched >= mains ? '恭喜完成衛教' : '還有 ' + (mains - watched) + ' 項沒看完') + '</div><div>主要項目已看完 <b></b> / ' + mains + ' 項，累計觀看約 <b></b> 分鐘</div>' +
+      '<div style="font-size:.8em;color:var(--muted);margin-top:6px">' + (watched >= mains ? '可從「衛教目錄」重看任何一段' : '可從「我的學習進度」或「衛教目錄」點選沒看完的項目') + '；有問題請聯絡個管師。</div>';
     var bs = d.querySelectorAll('b');
     bs[0].textContent = watched;
     bs[1].textContent = Math.max(1, Math.round(Store.totalSeconds(p) / 60));
@@ -357,7 +358,7 @@
     var cur = NODES[state.id].stage;
     $('stages').innerHTML = '';
     STAGES.forEach(function (s) {
-      if (s.extra && s.id !== 'intro') return; // 上方階段列：ERAS 簡介＋五個衛教階段（結語不列）；「我的學習進度」仍只計五個衛教階段
+      if (s.extra && s.id !== 'intro') return; // 上方階段列：術後加速康復簡介＋五個衛教階段（結語不列）；「我的學習進度」仍只計五個衛教階段
       var mains = ORDER.filter(function (k) { return NODES[k].stage === s.id && NODES[k].main; });
       var seen = mains.filter(function (k) { return Store.isDone(p, k); }).length;
       var el = document.createElement('div');
@@ -389,7 +390,7 @@
       var row = document.createElement('div'); row.className = 'prog-row' + (fin.length === mains.length ? ' done' : '');
       var h = document.createElement('div'); h.className = 'prog-h';
       h.innerHTML = '<b></b><span></span>';
-      h.firstChild.textContent = '第' + '一二三四五'[i] + '階段　' + s.name;
+      h.firstChild.textContent = '第' + '一二三四五'[i] + '段　' + s.name;
       h.lastChild.textContent = fin.length === mains.length ? '✓ 已完成' : fin.length + ' / ' + mains.length;
       row.appendChild(h);
       /* 2026-11-28：列出全部項目，依狀態用不同顏色：已完成（綠✓）、已看未完成（橘…）、未看（灰○） */
@@ -401,7 +402,7 @@
         li.innerHTML = '<i></i><span></span>';
         li.firstChild.textContent = fin ? '✓' : (seen ? '…' : '○');
         li.lastChild.textContent = NODES[k].title;
-        li.title = fin ? '已完成' : (seen ? '已看過，自我檢核尚未完成' : '尚未觀看');
+        li.title = fin ? '已看完' : (seen ? '已開始看，還沒看完' : '尚未觀看');
         li.addEventListener('click', function () { if (k !== state.id) goTo(k, true, true); });
         ul.appendChild(li);
       });
@@ -410,7 +411,7 @@
     });
     if (!$('progLegend')) {
       var lg = document.createElement('div'); lg.id = 'progLegend'; lg.className = 'prog-legend';
-      lg.innerHTML = '<span class="st-done"><i>✓</i>已完成</span><span class="st-seen"><i>…</i>已看、待打勾</span><span class="st-new"><i>○</i>尚未觀看</span>';
+      lg.innerHTML = '<span class="st-done"><i>✓</i>已完成</span><span class="st-seen"><i>…</i>看到一半</span><span class="st-new"><i>○</i>尚未觀看</span>';
       box.parentNode.insertBefore(lg, box);
     }
   }
@@ -423,7 +424,49 @@
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
   /* 自我檢核全部打勾 → 跳出視窗讓病人選擇：前往下一項／再看一次（尚有選項或工具未完成時，另提供「先點選下方」） */
+  /* 2026-12-10 段落制：同一段之內看完自動接著播下一項；一段的最後一項看完，跳出「這一段看完了」與本段 teach-back 題目 */
+  function nextOf(n) {
+    var pr = (n.options || []).filter(function (o) { return o.primary; })[0];
+    return n.next || (pr && pr.target) || null;
+  }
+  function crossesSegment(n, target) { return !!(target && NODES[target] && NODES[target].stage !== n.stage && n.stage !== 'end'); }
+  /* 離開本項前往 target：跨到下一段時，先顯示本段完成視窗 */
+  function advance(n, target) {
+    if (crossesSegment(n, target)) { segmentDone(n, target); return; }
+    goTo(target, true, true);
+  }
   function afterItemDone(n) {
+    var pending = pendingTasks(n), nextId = nextOf(n);
+    if (crossesSegment(n, nextId)) { if (pending.length) remind('ended'); else segmentDone(n, nextId); return; }
+    if (pending.length) { remind('ended'); return; }
+    if (nextId && NODES[nextId]) autoAdvance(nextId);
+  }
+  function segmentDone(n, nextId) {
+    var ov = $('segOverlay');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'segOverlay'; ov.className = 'remind-ov hidden';
+      ov.innerHTML = '<div class="remind-box done-box2" role="dialog"><div class="done-h"></div><div class="done-sub"></div><ol class="seg-tb"></ol><p class="seg-note"></p><div class="remind-btns"></div></div>';
+      document.body.appendChild(ov);
+    }
+    var st = STAGES.filter(function (s) { return s.id === n.stage; })[0] || { name: '' };
+    var nst = nextId && NODES[nextId] ? STAGES.filter(function (s) { return s.id === NODES[nextId].stage; })[0] : null;
+    var tb = st.tb || [];
+    ov.querySelector('.done-h').textContent = st.id === 'intro' ? '✓術後加速康復簡介看完了！' : '🎉「' + st.name + '」這一段看完了！';
+    ov.querySelector('.done-sub').textContent = tb.length ? '請和個管師一起確認這一段的重點，試著用自己的話回答：' : '接下來進入衛教的第一段。';
+    var ol = ov.querySelector('.seg-tb'); ol.innerHTML = '';
+    tb.forEach(function (q) { var li = document.createElement('li'); li.textContent = q[0]; ol.appendChild(li); });
+    ol.classList.toggle('hidden', !tb.length);
+    ov.querySelector('.seg-note').textContent = tb.length ? '答不出來沒關係，可以再看一次這一段。回家後不限時間、不限次數，都可以再複習。' : '';
+    var btns = ov.querySelector('.remind-btns'); btns.innerHTML = '';
+    function add(label, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-wide ' + (cls || ''); b.textContent = label; b.onclick = function () { ov.classList.add('hidden'); fn(); }; btns.appendChild(b); }
+    if (nextId && NODES[nextId]) add(nst && nst.id === 'end' ? '➡ 前往滿意度填寫與結語' : '➡ 繼續下一段：' + (nst ? nst.name : NODES[nextId].title), '', function () { goTo(nextId, true, true); });
+    var first = ORDER.filter(function (k) { return NODES[k].stage === n.stage && NODES[k].main; })[0];
+    if (first) add('🔁 再看一次這一段', 'btn-demo', function () { clearResume(first); goTo(first, true, true); });
+    add('關閉，留在這一頁', 'btn-demo', function () {});
+    var tt = $('doneToast'); if (tt) tt.classList.remove('show');
+    ov.scrollTop = 0; ov.classList.remove('hidden');
+  }
+  function afterItemDoneOld(n) {
     var pending = pendingTasks(n).filter(function (t) { return t.el !== 'checkCard'; });
     var nextId = nextUnfinished(state.id);
     var ov = $('doneOverlay');
@@ -467,7 +510,7 @@
   function autoNextOn() { try { return localStorage.getItem('eras_autonext') === '1'; } catch (e) { return false; } }
   /* 自動前往：顯示 3 秒倒數提示，可按「取消」留在本頁 */
   function autoAdvance(nextId) {
-    var from = state.id, left = 3;
+    var from = state.id, left = 5;
     var t = $('doneToast');
     if (!t) { t = document.createElement('div'); t.id = 'doneToast'; t.className = 'done-toast'; document.body.appendChild(t); }
     t.innerHTML = ''; t.style.pointerEvents = 'auto';
@@ -476,11 +519,11 @@
     t.appendChild(msg); t.appendChild(cancel); t.classList.add('show');
     var timer = setInterval(function () {
       if (state.id !== from) { clearInterval(timer); t.classList.remove('show'); return; }
-      if (left <= 0) { clearInterval(timer); t.classList.remove('show'); goTo(nextId, true, true); return; }
-      msg.textContent = '✓ 本項完成！' + left + ' 秒後前往：' + NODES[nextId].title.split('：')[0] + ' ';
       left--;
+      if (left <= 0) { clearInterval(timer); t.classList.remove('show'); goTo(nextId, true, true); return; }
+      msg.textContent = '✓ 看完了！' + left + ' 秒後接著播：' + NODES[nextId].title.split('：')[0] + ' ';
     }, 1000);
-    msg.textContent = '✓ 本項完成！3 秒後前往：' + NODES[nextId].title.split('：')[0] + ' ';
+    msg.textContent = '✓ 看完了！5 秒後接著播：' + NODES[nextId].title.split('：')[0] + ' ';
     cancel.onclick = function () { clearInterval(timer); t.classList.remove('show'); };
   }
 
@@ -492,8 +535,7 @@
       if (left) out.push({ el: 'checkCard', text: '「我的理解自我檢核」還有 ' + left + ' 項要打勾' });
     }
     if (n.question && n.options && n.options.length) out.push({ el: 'nodeOptions', text: '回答問題：「' + n.question.replace(/[：:]\s*$/, '') + '」' });
-    if (n.tool === 'fasting') out.push({ el: 'toolFasting', text: '用「禁食試算器」輸入手術時間，記下截止時間' });
-    if (n.tool === 'ankle') out.push({ el: 'toolAnkle', text: '跟著「踝幫浦運動」計數器練習' });
+    /* 禁食試算器、踝幫浦跟練為選用工具，不擋住連續播放（2026-12-10） */
     /* 出院滿意度問卷不列入提醒：術前衛教時病人尚未住院手術，問卷請於出院前再填（2026-11-28） */
     return out;
   }
@@ -536,7 +578,7 @@
         var seen = p.nodes[k] && p.nodes[k].views > 0, fin = Store.isDone(p, k);
         li.innerHTML = '<span class="mk"></span><span></span>';
         li.firstChild.textContent = fin ? '✓' : (seen ? '…' : '');
-        if (seen && !fin) { li.firstChild.classList.add('part'); li.title = '已觀看，尚未完成影片或自我檢核'; }
+        if (seen && !fin) { li.firstChild.classList.add('part'); li.title = '已開始看，還沒看完'; }
         li.lastChild.textContent = NODES[k].title;
         li.addEventListener('click', function () { if (k !== state.id) goTo(k, true, true); });
         ul.appendChild(li);
@@ -666,7 +708,7 @@
     track.lastVideoTime = t;
     track.lastActivity = Date.now();
   });
-  video.addEventListener('pause', function () { track.lastVideoTime = null; $('btnPlay').textContent = '▶ 播放'; });
+  video.addEventListener('pause', function () { track.lastVideoTime = null; if (!video.classList.contains('hidden') && !state.speaking) $('btnPlay').textContent = '▶ 播放'; });
   video.addEventListener('play', function () {
     $('btnPlay').textContent = '❚❚ 暫停';
     // 影片觀看次數：從第一段開頭開始播放算一次，並記錄觀看日期（App 使用紀錄）

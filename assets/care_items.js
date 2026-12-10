@@ -15,7 +15,7 @@ window.ERAS_PHASES = ['門診', '住院當天', '手術當天', '手術中', '�
 
 window.ERAS_ROLES = [
   { id: 'admin',  name: '後台管理者' },
-  { id: 'cm',     name: 'ERAS 個管師' },
+  { id: 'cm',     name: '術後加速康復個管師' },
   { id: 'anesmd', name: '麻醉科醫師' },
   { id: 'anesnp', name: '麻醉專科護理師' },
   { id: 'ortho',  name: '骨科醫師' },
@@ -25,7 +25,7 @@ window.ERAS_ROLES = [
   { id: 'pharm',  name: '藥師' }
 ];
 
-window.ERAS_CHECKLIST_SOURCE = '健保署 ERAS 推廣計畫附件七（115/8/4 修正）關節置換術';
+window.ERAS_CHECKLIST_SOURCE = '健保署術後加速康復推廣計畫附件七（115/8/4 修正）關節置換術';
 window.ERAS_PAY_THRESHOLD = 0.6; // 支付規範：執行項目清單執行率須達 60% 以上
 
 (function () {
@@ -41,7 +41,7 @@ window.ERAS_PAY_THRESHOLD = 0.6; // 支付規範：執行項目清單執行率�
   window.ERAS_CARE_LIST = [
     /* ◎門診 */
     /* op1 的姓名、手術部位、手術醫師為院內收案通知所需，公告清單沒有這三欄 */
-    I('op1',  '門診', ['ortho'],  '1.醫師說明 ERAS 療程', ['說明解釋', '手術風險評估'],
+    I('op1',  '門診', ['ortho'],  '1.醫師說明術後加速康復療程', ['說明解釋', '手術風險評估'],
       [TXT('pname', '病人姓名', true), { k: 'site', label: '手術部位', type: 'select', options: ['右邊', '左邊', '雙邊'], req: true }, TXT('surgeon', '手術醫師', true)], true),
     I('op2',  '門診', ['cm'],     '2.ERAS 個管師教育與諮詢', ['完成說明流程']),
     I('op3',  '門診', ['ortho'],  '3.術前心肺功能評估', ['CxR', 'EKG']),

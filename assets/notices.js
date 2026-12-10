@@ -22,7 +22,7 @@
     /* n = { mrn, name, site, surgeon, by, simulated } */
     add: function (n) {
       var list = load(), prev = list.filter(function (x) { return x.mrn === n.mrn; });
-      var item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: prev.length ? '收案資料更新' : 'ERAS 個案收案',
+      var item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: prev.length ? '收案資料更新' : '術後加速康復個案收案',
         mrn: n.mrn, name: n.name, site: n.site, surgeon: n.surgeon, by: n.by, at: new Date().toISOString(), readBy: {}, simulated: !!n.simulated };
       item.readBy[n.by] = item.at; // 發出者本人視為已讀
       list.push(item); save(list);
@@ -38,7 +38,7 @@
     seed: function () {
       if (!CFG.demo || load().some(function (x) { return x.seed; })) return;
       var list = load();
-      list.push({ id: 'seed1', kind: 'ERAS 個案收案', mrn: 'SIM0002', name: '模擬病人乙', site: '右邊', surgeon: '模擬骨科醫師',
+      list.push({ id: 'seed1', kind: '術後加速康復個案收案', mrn: 'SIM0002', name: '模擬病人乙', site: '右邊', surgeon: '模擬骨科醫師',
         by: 'ortho', at: new Date(Date.now() - 2 * 3600e3).toISOString(), readBy: { ortho: '1' }, simulated: true, seed: true });
       save(list);
     }
@@ -54,8 +54,8 @@
 
   var ov = document.createElement('div');
   ov.className = 'overlay hidden'; ov.id = 'noticeOverlay'; ov.setAttribute('role', 'dialog');
-  ov.innerHTML = '<div class="login notice-box"><h1>ERAS 個案收案通知</h1>' +
-    '<p class="sub">骨科醫師完成「醫師說明 ERAS 療程」並儲存後，各職類會收到通知。</p>' +
+  ov.innerHTML = '<div class="login notice-box"><h1>術後加速康復個案收案通知</h1>' +
+    '<p class="sub">骨科醫師完成「醫師說明術後加速康復療程」並儲存後，各職類會收到通知。</p>' +
     '<p class="privacy" id="noticeLimit"></p>' +
     '<ul class="notice-list" id="noticeList"></ul>' +
     '<div class="notice-act"><button type="button" class="btn" id="noticeAllRead">全部標示已讀</button>' +

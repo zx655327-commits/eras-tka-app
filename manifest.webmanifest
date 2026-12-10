@@ -1,6 +1,6 @@
 {
-  "name": "人工膝關節置換ERAS影音衛教個管師",
-  "short_name": "ERAS 膝衛教",
+  "name": "人工膝關節置換術後加速康復影音衛教個管師",
+  "short_name": "加速康復膝衛教",
   "lang": "zh-TW",
   "start_url": "./index.html",
   "scope": "./",
@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "background_color": "#f0fdfa",
   "theme_color": "#134e4a",
-  "description": "ERAS 團隊：人工膝關節置換手術全期互動影音衛教（試用版）",
+  "description": "術後加速康復團隊：人工膝關節置換手術全期互動影音衛教（試用版）",
   "icons": [
     {
       "src": "icons/icon-192.png",
