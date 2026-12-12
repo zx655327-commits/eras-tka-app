@@ -218,6 +218,7 @@ body { padding-bottom: 84px; }
 #itemPop.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
 #itemPop img { display: block; width: 100%; max-height: 46vh; object-fit: contain; border-radius: 10px; }
 #itemPop .cap { margin-top: 8px; font-size: 1.15em; font-weight: 800; color: var(--teal-800, #115e59); }
+#itemPop .ben { margin-top: 6px; font-size: 1.05em; line-height: 1.5; color: #1f2937; text-align: left; background: #f0fdfa; border-radius: 10px; padding: 8px 10px; }
 
 
 /* 衛教圖卡 */

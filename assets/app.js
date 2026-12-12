@@ -753,7 +753,7 @@
     var n = NODES[state.id];
     tts.pops = ((n && n.popups) || []).map(function (p) {
       var im = new Image(); im.src = p.src;   // 預先載入
-      return { pos: text.indexOf(p.key), src: p.src, alt: p.alt, shown: false };
+      return { pos: text.indexOf(p.key), src: p.src, alt: p.alt, benefit: p.benefit || '', shown: false };
     }).filter(function (p) { return p.pos >= 0; });
   }
   var popTimer = null;
@@ -762,13 +762,14 @@
     var el = $('itemPop');
     if (!el) {
       el = document.createElement('div'); el.id = 'itemPop'; el.setAttribute('role', 'img');
-      el.innerHTML = '<img alt=""><div class="cap"></div>';
+      el.innerHTML = '<img alt=""><div class="cap"></div><div class="ben"></div>';
       el.addEventListener('click', popHide);
       document.body.appendChild(el);
     }
     el.querySelector('img').src = p.src; el.querySelector('img').alt = p.alt;
     el.querySelector('.cap').textContent = p.alt;
-    el.setAttribute('aria-label', p.alt);
+    var ben = el.querySelector('.ben'); ben.textContent = p.benefit ? '好處：' + p.benefit : ''; ben.style.display = p.benefit ? '' : 'none';   /* 2026-12-12 照片下方說明使用的好處 */
+    el.setAttribute('aria-label', p.alt + (p.benefit ? '，好處：' + p.benefit : ''));
     el.classList.add('show');
     clearTimeout(popTimer); popTimer = setTimeout(popHide, 3000);
   }
