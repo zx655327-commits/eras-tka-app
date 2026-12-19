@@ -460,13 +460,23 @@
     /* 主責醫院繳交格式（KCGMH-JRS11 範本）表頭欄位 */
     function inp(type, val, ph, max) { var e = document.createElement('input'); e.type = type; e.value = val || ''; if (ph) e.placeholder = ph; if (max) e.maxLength = max; return e; }
     var cno = inp('text', p.caseNo, '例：KCGMH-JRS12', 30), dob = inp('date', p.dob), adm = inp('date', p.admDate), dcd = inp('date', p.dcDate);
-    var nhi = inp('text', p.nhiCode, '例：64164B', 12), proc = inp('text', p.procName, '例：TOTAL KNEE REPLACEMENT', 80);
+    var nhi = inp('text', p.nhiCode, '例：64164B', 12);
+    /* 術式名稱下拉選單：計畫 陸、二、(一) 髖關節及膝關節置換手術所列膝關節 DRG 項目名稱（計畫以 DRG 碼表列，未列健保手術碼，故健保碼仍請手動填寫） */
+    var OTHER = '其他（自行輸入）', PROCS = ['全膝關節置換術', '膝關節再置換術'];
+    var procSel = document.createElement('select'); procSel.className = 'select';
+    [''].concat(PROCS, [OTHER]).forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x || '— 請選擇 —'; procSel.appendChild(o); });
+    var known = !p.procName || PROCS.indexOf(p.procName) >= 0;
+    procSel.value = known ? (p.procName || '') : OTHER;
+    var procOther = inp('text', known ? '' : p.procName, '請輸入術式名稱', 80);
+    var proc = { get value() { return procSel.value === OTHER ? procOther.value : procSel.value; } };
     var sex = document.createElement('select'); sex.className = 'select';
     ['', '男', '女'].forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v || '—'; sex.appendChild(o); });
     sex.value = p.sex || '';
     var sub = document.createElement('div'); sub.className = 'prof-sub'; sub.textContent = '主責醫院執行項目清單表頭';
     f.appendChild(sub);
-    fld('案件號', cno); fld('出生年月日', dob); fld('性別', sex); fld('入院日期', adm); fld('出院日期', dcd); fld('手術健保碼', nhi); fld('術式名稱', proc);
+    fld('案件號', cno); fld('出生年月日', dob); fld('性別', sex); fld('入院日期', adm); fld('出院日期', dcd); fld('手術健保碼', nhi); fld('術式名稱', procSel);
+    fld('其他術式名稱', procOther).parentNode.classList.toggle('hidden', procSel.value !== OTHER);
+    procSel.addEventListener('change', function () { procOther.parentNode.classList.toggle('hidden', procSel.value !== OTHER); });
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = '儲存手術資料';
     var m = document.createElement('span'); m.className = 'cd-st';
     m.textContent = saved && saved.at ? '最後更新：' + ((roleById(saved.by) || { name: saved.by }).name) + ' ' + showIso(saved.at) : '尚未填寫；病房護理師的時限提醒會依手術時間計算';
