@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>術後加速康復團隊登入</title>
-  <link rel="stylesheet" href="assets/app.css?v=r20261219a" />
-  <link rel="stylesheet" href="assets/admin.css?v=r20261219a" />
+  <link rel="stylesheet" href="assets/app.css?v=r20261223a" />
+  <link rel="stylesheet" href="assets/admin.css?v=r20261223a" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#134e4a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -72,7 +72,8 @@
             <button class="btn" type="button" id="btnPrintAll">🖨 列印清單中全部病人（每人一頁）</button>
             <button class="btn ghost" type="button" id="btnCsvAll">下載全部病人執行清單（Excel）</button>
             <button class="btn" type="button" id="btnJrsAll">🖨 主責醫院格式：列印全部</button>
-            <button class="btn ghost" type="button" id="btnJrsDocAll">主責醫院格式：下載全部 Word</button></div>
+            <button class="btn ghost" type="button" id="btnJrsDocAll">主責醫院格式：下載全部 Word</button>
+            <button class="btn adm-only hidden" type="button" id="btnQrsAll">健保 QRS 申報檔（JSON）</button></div>
           <p class="hint">一次下載／列印的是「下方清單目前列出的病人」。要全部病人，請先取消勾選「只顯示還有待我填寫的病人」並清空搜尋。</p>
           <div class="table-wrap">
             <table class="grid wl" id="tblWork">
@@ -89,7 +90,8 @@
           <button class="btn" type="button" id="btnPrintPt">🖨 列印／存成 PDF（此病人執行清單）</button>
           <button class="btn ghost" type="button" id="btnCsvPt">下載 Excel（CSV）</button>
           <button class="btn" type="button" id="btnJrsPt">🖨 主責醫院格式（列印／PDF）</button>
-          <button class="btn ghost" type="button" id="btnJrsDocPt">主責醫院格式（Word）</button></div>
+          <button class="btn ghost" type="button" id="btnJrsDocPt">主責醫院格式（Word）</button>
+          <button class="btn adm-only hidden" type="button" id="btnQrsPt">健保 QRS 檢查／匯出</button></div>
         <div class="card pt-card" id="ptCard"></div>
         <div class="card rate-card" id="careRate"></div>
         <div class="card hidden" id="tbCard"></div>
@@ -323,23 +325,24 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="assets/nodes.js?v=r20261219a"></script>
-  <script src="assets/store.js?v=r20261219a"></script>
-  <script src="assets/cloud.js?v=r20261219a"></script>
-  <script src="assets/care_items.js?v=r20261219a"></script>
-  <script src="assets/questions.js?v=r20261219a"></script>
-  <script src="assets/notices.js?v=r20261219a"></script>
-  <script src="assets/jrs_form.js?v=r20261219a"></script>
-  <script src="assets/team.js?v=r20261219a"></script>
-  <script src="assets/teachback.js?v=r20261219a"></script>
-  <script src="assets/research.js?v=r20261219a"></script>
-  <script src="assets/qadmin.js?v=r20261219a"></script>
-  <script src="assets/survey.js?v=r20261219a"></script>
-  <script src="assets/sadmin.js?v=r20261219a"></script>
-  <script src="assets/apais.js?v=r20261219a"></script>
-  <script src="assets/apadmin.js?v=r20261219a"></script>
-  <script src="assets/admin.js?v=r20261219a"></script>
-  <script src="assets/accounts.js?v=r20261219a"></script>
-  <script src="assets/install.js?v=r20261219a"></script>
+  <script src="assets/nodes.js?v=r20261223a"></script>
+  <script src="assets/store.js?v=r20261223a"></script>
+  <script src="assets/cloud.js?v=r20261223a"></script>
+  <script src="assets/care_items.js?v=r20261223a"></script>
+  <script src="assets/questions.js?v=r20261223a"></script>
+  <script src="assets/notices.js?v=r20261223a"></script>
+  <script src="assets/jrs_form.js?v=r20261223a"></script>
+  <script src="assets/qrs_export.js?v=r20261223a"></script>
+  <script src="assets/team.js?v=r20261223a"></script>
+  <script src="assets/teachback.js?v=r20261223a"></script>
+  <script src="assets/research.js?v=r20261223a"></script>
+  <script src="assets/qadmin.js?v=r20261223a"></script>
+  <script src="assets/survey.js?v=r20261223a"></script>
+  <script src="assets/sadmin.js?v=r20261223a"></script>
+  <script src="assets/apais.js?v=r20261223a"></script>
+  <script src="assets/apadmin.js?v=r20261223a"></script>
+  <script src="assets/admin.js?v=r20261223a"></script>
+  <script src="assets/accounts.js?v=r20261223a"></script>
+  <script src="assets/install.js?v=r20261223a"></script>
 </body>
 </html>
