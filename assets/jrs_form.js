@@ -16,6 +16,7 @@
   function R(id, label, boxes, o) { o = o || {}; return { id: id, label: label, boxes: boxes, exempt: o.exempt || {}, extra: o.extra || [] }; }
   function v(x) { return x == null ? '' : String(x); }
   function blank(x, w) { x = v(x); return x ? x : new Array((w || 8) + 1).join(' '); }
+  var CX = window.ERAS_CX_CATS || [];
   function md(d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v(d)); return m ? (+m[2]) + '/' + (+m[3]) : v(d); }
 
   var PHASES = [
@@ -23,7 +24,7 @@
       R('op1', '1.醫師說明術後加速康復療程', [B('說明解釋', ['說明解釋']), B('手術風險評估', ['手術風險評估'])]),
       R('op2', '2.ERAS 個管師教育與諮詢', [B('完成說明流程', ['完成說明流程'])]),
       R('op3', '3.術前心肺功能評估', [B('CxR', ['CxR']), B('EKG', ['EKG'])]),
-      R('op4', '4.術前檢驗', [B('CBC、BCS、PT、PTT、Albumin、HbA1C、UA、HIV', ['CBC、BCS、PT、PTT、Albumin、HbA1C'])]),
+      R('op4', '4.術前檢驗', [B('CBC、BCS、PT、PTT、Albumin、HbA1C、UA、HIV', ['CBC、BCS、PT、PTT、Albumin、HbA1C', 'CBC', 'BCS', 'PT', 'PTT', 'Albumin', 'HbA1C', 'UA', 'HIV'])]),
       R('op5', '5.復健諮詢', [B('術前物理治療諮詢衛教', ['術前物理治療諮詢衛教']), B('術前物理治療介入', ['術前物理治療介入'])]),
       R('op6', '6.營養諮詢', [B('營養諮詢衛教', ['營養諮詢衛教'], function (f) {
         return '營養諮詢衛教(身高:' + blank(f.h, 4) + '體重:' + blank(f.w, 4) + 'BMI:' + blank(f.bmi, 4) + 'Albumin:' + blank(f.alb, 4) + ')'; })]),
@@ -37,8 +38,8 @@
     ] },
     { name: '住院當天', color: '#ECECEC', count: '住院當天可完成項目數(寫於右欄)', rows: [
       R('ad1', '1.術前貧血評估及處置', [B('Hb', ['Hb 檢驗'], function (f) { return 'Hb:' + blank(f.hb, 4) + 'g/dL'; }),
-        B('處置', ['處置（血品）'], function (f) { return '處置:' + blank(f.tx, 10) + '(血品)'; })]),
-      R('ad2', '2.術前沐浴', [B('肥皂或含抗菌劑', ['肥皂或含抗菌劑'])]),
+        B('處置', ['處置（血品）', '補充鐵劑', '轉介專科'], function (f) { return '處置:' + blank(f.tx, 10) + '(血品)'; })]),
+      R('ad2', '2.術前沐浴', [B('肥皂或含抗菌劑', ['肥皂或含抗菌劑', '使用肥皂', '使用抗菌劑'])]),
       R('ad3', '3.術前避免使用 BZDs', [B('避免常規使用 BZDs', ['避免常規使用 BZDs'])]),
       R('ad4', '4.體液電解質治療', [B('避免常規術前輸液', ['避免常規術前輸液'])]),
       R('ad5', '5.護理照護及術前準備', [B('入院護理衛教', ['入院護理衛教']), B('術前護理衛教', ['術前護理衛教']), B('關懷陪伴', ['關懷陪伴'])])
@@ -54,7 +55,7 @@
       R('io2', '2.術中 PONV', [B('術中預防 PONV', ['至少 2 類具實證效果止吐藥', 'TIVA', '未給予長效型鴉片藥'])]),
       R('io3', '3.術中保溫(體溫維持36度以上)', [B('體溫量測', ['體溫量測']), B('主動保溫', ['主動保溫']), B('術前預保溫', ['術前預保溫']), B('輸血加溫器', ['輸血加溫器'])]),
       R('io4', '4.術中輸液控制', [B('Zero-balance', ['避免過度輸液']), B('Balanced crystalloids 優於 0.9% normal saline', ['Balanced crystalloids 優於 0.9% normal saline']),
-        B('低血壓使用 vasopressors、limited amount of fluid 處理', ['因低血管張力造成低血壓，使用 vasopressors'])]),
+        B('低血壓使用 vasopressors、limited amount of fluid 處理', ['因低血管張力造成低血壓，使用 vasopressors', 'Limited amount of fluid'])]),
       R('io5', '5.避免使用 BZDs', [B('避免常規使用 BZDs', ['避免常規使用 BZDs'])]),
       R('io6', '6.手術失血預防', [B('術中 Tranexamic acid 使用', ['術中 Tranexamic acid 使用'])])
     ] },
@@ -62,7 +63,7 @@
       R('po1', '1.術後藥物止痛', [B('規則口服 NSAID 止痛', ['口服止痛藥']), B('PCEA', ['PCEA']), B('PCA', ['PCA']), B('nerve block', ['nerve block'])]),
       R('po2', '2.手術後暈吐評估', [B('OPDay', ['OP Day']), B('POD1', ['POD1'])]),
       R('po3', '3.手術後疼痛指數評估', [B('OPDay', ['OP Day']), B('POD1', ['POD1']), B('POD2', ['POD2']), B('POD3', ['POD3'])]),
-      R('po4', '4.拔除尿管', [B('預立 order', []), B('術後該術式手術醫師每日評估拔除尿管時機', ['術後該術式手術醫師每日評估拔除尿管時機'])], { exempt: { '未放置': '無尿管' } }),
+      R('po4', '4.拔除尿管', [B('預立 order', ['預立 order']), B('術後該術式手術醫師每日評估拔除尿管時機', ['術後該術式手術醫師每日評估拔除尿管時機'])], { exempt: { '未放置': '無尿管' } }),
       R('po5', '5.拔除引流管', [B('術後該術式手術醫師每日評估拔除引流管時機', ['術後該術式手術醫師每日評估拔除引流管時機'])], { exempt: { '未放置': '無引流管' } }),
       R('po6', '6.減少術後過多輸液', [B('可以喝水則不給常規點滴', ['可以喝水則不給常規點滴'])]),
       R('po7', '7.術後物理治療介入', [B('物理治療師術後訪視', ['物理治療師術後訪視']), B('協助下床', ['協助下床'])]),
@@ -76,13 +77,13 @@
       R('dc3', '3.返診時間安排', [B('返診時間', ['返診時間'], function (f) { return '返診時間(日期:' + blank(md(f.date), 6) + ')'; })]),
       R('dc4', '4.出院病人滿意度', [B('滿意度填寫', ['滿意度填寫'])]),
       R('dc5', '5.住院天數統計', [B('住院天數', ['住院天數'], function (f) { return '住院天數：' + blank(f.los, 3); })]),
-      R('dc6', '6.住院中術後併發症記錄', [B('已紀錄於工作表', ['住院中術後併發症']),
-        B('術後併發症', ['住院中術後併發症'], function (f) { return '術後併發症：' + v(f.cx); })], { exempt: { '無住院中併發症': '無併發症' } })
+      R('dc6', '6.住院中術後併發症記錄', [B('已紀錄於工作表', ['住院中術後併發症'].concat(CX)),
+        B('術後併發症', ['住院中術後併發症'].concat(CX), function (f) { return '術後併發症：' + v(f.cx); })], { exempt: { '無住院中併發症': '無併發症' } })
     ] },
     { name: '出院追蹤', color: '#FFFF99', count: '出院追蹤可完成項目數(寫於右欄)', rows: [
       R('fu1', '1.術後門診追蹤2次', [B('門診追蹤2次', ['門診追蹤 2 次'], function (f) { return '門診追蹤2次(日期:' + blank(md(f.d1), 5) + '、日期:' + blank(md(f.d2), 5) + ')'; })]),
-      R('fu2', '2.出院30天內併發症記錄', [B('已紀錄於工作表', ['出院 30 天內術後併發症']),
-        B('術後併發症', ['出院 30 天內術後併發症'], function (f) { return '術後併發症：' + v(f.cx); })], { exempt: { '無出院 30 天內併發症': '無併發症' } }),
+      R('fu2', '2.出院30天內併發症記錄', [B('已紀錄於工作表', ['出院 30 天內術後併發症'].concat(CX)),
+        B('術後併發症', ['出院 30 天內術後併發症'].concat(CX), function (f) { return '術後併發症：' + v(f.cx); })], { exempt: { '無出院 30 天內併發症': '無併發症' } }),
       R('fu3', '3.出院30天內再次入院', [B('無30天再次入院', ['無 30 天再次入院']),
         B('30天再次入院', ['30 天再次入院'], function (f) { return '30天再次入院(日期:' + blank(md(f.date), 6) + '；診斷:' + blank(f.dx, 8) + ')'; })])
     ] }

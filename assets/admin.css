@@ -188,3 +188,16 @@ ul.rev { margin: 4px 0 0 18px; padding: 0; font-size: .92em; }
 .notice-toast { top: 12px !important; bottom: auto !important; }
 
 .prof-sub { flex-basis: 100%; font-weight: bold; color: #134e4a; margin-top: 4px; }
+
+/* 健保 QRS 申報檔視窗 */
+.qrs-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 10px}
+.qrs-box{background:#fff;color:#111;border-radius:12px;max-width:820px;width:100%;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.qrs-box h3{margin:0 0 10px}
+.qrs-tabs,.qrs-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.qrs-form{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+.qrs-form label{display:flex;flex-direction:column;font-size:.95em;gap:4px}
+.qrs-form input{font-size:1em;padding:6px 8px;min-width:9em}
+.qrs-sum{font-weight:bold}
+.qrs-list details{border:1px solid #ddd;border-radius:8px;padding:6px 10px;margin:6px 0}
+.qrs-list summary{cursor:pointer;font-weight:bold}
+.qrs-e{color:#b00020}.qrs-w{color:#8a5a00}

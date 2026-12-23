@@ -37,8 +37,11 @@
     if (!o.side && window.ERAS_NOTICES) { var n = window.ERAS_NOTICES.list().filter(function (x) { return x.mrn === m && x.site; })[0]; if (n) o.side = n.site; }
     return o;
   }
-  function saveProf(m, d) {
-    var all = loadProf(); d.by = state.role.id; d.at = new Date().toISOString(); all[m] = d;
+  function saveProf(m, d, extra) {
+    if (extra) for (var x in extra) d[x] = extra[x];
+    /* 合併保存：非管理職類的編輯畫面沒有健保 QRS 申報欄位，不可因此清掉 */
+    var all = loadProf(), o = {}, k; for (k in (all[m] || {})) o[k] = all[m][k]; for (k in d) o[k] = d[k];
+    o.by = state.role.id; o.at = new Date().toISOString(); all[m] = o;
     try { localStorage.setItem(PROF_KEY, JSON.stringify(all)); } catch (e) {}
     if (Cloud && Cloud.sync) Cloud.sync();
   }
@@ -138,6 +141,7 @@
     $('pinOverlay').classList.add('hidden');
     $('whoRole').textContent = '目前職類：' + r.name;
     $('lnkPatient').classList.toggle('hidden', !r.admin);   // 臨床職類用不到，避免誤按
+    document.querySelectorAll('.adm-only').forEach(function (e) { e.classList.toggle('hidden', !r.admin); });
     $('wlMine').checked = !r.admin;
     document.querySelectorAll('.tab.adm').forEach(function (t) { t.classList.toggle('hidden', !r.admin || t.classList.contains('off') || (t.classList.contains('super') && !r.super)); });
     var careTab = document.querySelector('.tab[data-tab=care]');
@@ -297,6 +301,20 @@
     var ms = listedMrns(); if (!ms.length) { alert('清單中沒有病人。'); return; }
     jrsWord(ms, '術後加速康復執行項目清單_主責醫院格式_' + ms.length + '位_' + localNow().slice(0, 10) + '.doc');
   });
+
+  /* ───────── 健保署 QRS 申報檔（JSON）：僅管理職類（含身分證號） ───────── */
+  function qrsCtx(m) {
+    var p = profOf(m), last = latestByItem(loadCare().filter(function (x) { return x.mrn === m; }));
+    var ci = Store.clinicInfo(m, (Store.listPatients().filter(function (v) { return v.mrn === m; })[0] || {}).clinicDate);
+    return { mrn: m, name: nameOf(m), prof: p, last: last, clinicDate: ci.date, clinicConfirmed: !!ci.confirmed };
+  }
+  function qrsOpen(ms) {
+    if (!window.ERAS_QRS || !state.role || !state.role.admin) return;
+    if (!ms.length) { alert('清單中沒有病人。'); return; }
+    window.ERAS_QRS.open({ mrns: ms, ctxOf: qrsCtx });
+  }
+  $('btnQrsAll').addEventListener('click', function () { qrsOpen(listedMrns()); });
+  $('btnQrsPt').addEventListener('click', function () { if (state.mrn) qrsOpen([state.mrn]); });
 
   $('btnPrintPt').addEventListener('click', function () {
     if (state.mrn) printDoc('術後加速康復執行項目清單_' + state.mrn, ptSection(state.mrn));
@@ -476,6 +494,22 @@
     f.appendChild(sub);
     fld('案件號', cno); fld('出生年月日', dob); fld('性別', sex); fld('入院日期', adm); fld('出院日期', dcd); fld('手術健保碼', nhi); fld('術式名稱', procSel);
     fld('其他術式名稱', procOther).parentNode.classList.toggle('hidden', procSel.value !== OTHER);
+    /* 健保署 QRS 申報欄位（含身分證號，只有管理職類看得到、可編輯） */
+    var Q = null;
+    if (state.role.admin) {
+      var sub2 = document.createElement('div'); sub2.className = 'prof-sub'; sub2.textContent = '健保 QRS 申報欄位（僅管理者可見）';
+      f.appendChild(sub2);
+      var asa = document.createElement('select'); asa.className = 'select';
+      ['', '1', '2', '3', '4', '5', '6'].forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v ? 'ASA ' + v : '—（未填則取麻醉訪視紀錄）'; asa.appendChild(o); });
+      asa.value = p.asa || '';
+      Q = { nid: inp('text', p.nid, '身分證／居留證／護照號碼', 10), asa: asa, cci: inp('number', p.cci, '0～100'), selfPay: inp('number', p.selfPay, '無自費填 0'),
+        opStart: inp('datetime-local', p.opStart), opEnd: inp('datetime-local', p.opEnd),
+        lastContact: inp('datetime-local', p.lastContact), noContact: inp('text', p.noContact, '尚未聯絡才填', 150) };
+      Q.nid.autocomplete = 'off';
+      fld('身分證號', Q.nid); fld('ASA 分級', Q.asa); fld('查爾森共病指數 CCI', Q.cci); fld('自費金額（元）', Q.selfPay);
+      fld('手術開始時間（實際）', Q.opStart); fld('手術結束時間（實際）', Q.opEnd);
+      fld('個管師最後聯絡病人時間', Q.lastContact); fld('尚未聯絡病人原因', Q.noContact);
+    }
     procSel.addEventListener('change', function () { procOther.parentNode.classList.toggle('hidden', procSel.value !== OTHER); });
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn'; btn.textContent = '儲存手術資料';
     var m = document.createElement('span'); m.className = 'cd-st';
@@ -483,7 +517,9 @@
     btn.addEventListener('click', function () {
       var keepName = nm.value.trim(), orig = pv && pv.name;
       saveProf(state.mrn, { name: keepName && keepName !== orig ? keepName : '', surgDate: d.value, surgTime: t.value, side: s.value, bed: b.value.trim(),
-        caseNo: cno.value.trim(), dob: dob.value, sex: sex.value, admDate: adm.value, dcDate: dcd.value, nhiCode: nhi.value.trim(), procName: proc.value.trim() });
+        caseNo: cno.value.trim(), dob: dob.value, sex: sex.value, admDate: adm.value, dcDate: dcd.value, nhiCode: nhi.value.trim(), procName: proc.value.trim() },
+        Q ? { nid: Q.nid.value.trim().toUpperCase(), asa: Q.asa.value, cci: Q.cci.value.trim(), selfPay: Q.selfPay.value.trim(), opStart: Q.opStart.value, opEnd: Q.opEnd.value,
+          lastContact: Q.lastContact.value, noContact: Q.noContact.value.trim() } : null);
       renderPatient();
     });
     f.appendChild(btn); f.appendChild(m);
@@ -619,7 +655,7 @@
       f.options.forEach(function (op) { var o = document.createElement('option'); o.value = op; o.textContent = op; el.appendChild(o); });
     } else {
       el = document.createElement('input');
-      el.type = f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : 'text');
+      el.type = f.type === 'number' ? 'number' : (f.type === 'date' ? 'date' : (f.type === 'datetime' ? 'datetime-local' : 'text'));
       if (f.type === 'number') { el.inputMode = 'decimal'; el.min = f.min; el.max = f.max; el.step = f.step; }
       if (f.type === 'text') el.maxLength = 60;
     }
@@ -630,7 +666,7 @@
     var parts = [];
     if (status === 'done') {
       parts.push('已執行' + (opts.length ? '：' + opts.join('、') : ''));
-      it.fields.forEach(function (f) { if (fields[f.k] !== undefined && fields[f.k] !== '') parts.push(f.label + ' ' + fields[f.k] + (f.unit ? ' ' + f.unit : '')); });
+      it.fields.forEach(function (f) { if (fields[f.k] !== undefined && fields[f.k] !== '') parts.push(f.label + ' ' + (f.type === 'datetime' ? showLocal(fields[f.k]) : fields[f.k]) + (f.unit ? ' ' + f.unit : '')); });
     } else parts.push('未執行／未達成');
     if (note) parts.push('說明：' + note);
     return parts.join('；');
@@ -874,7 +910,7 @@
       ['SIM0001', 'op7', -14, '11:10', ['用藥評估', '抗凝血用藥評估']], ['SIM0001', 'op8', -14, '09:45', ['無抽菸']],
       ['SIM0001', 'op9', -14, '09:46', ['無酗酒']], ['SIM0001', 'op10', -14, '10:05', ['Hb 檢驗']],
       ['SIM0001', 'op11', -10, '14:00', ['麻醉風險評估', '術前 PONV 評估', '多模止痛計畫'], { asa: 'III' }],
-      ['SIM0001', 'ad2', -2, '20:00', ['肥皂或含抗菌劑']], ['SIM0001', 'ad3', -2, '19:00', ['避免常規使用 BZDs']],
+      ['SIM0001', 'ad2', -2, '20:00', ['使用肥皂']], ['SIM0001', 'ad3', -2, '19:00', ['避免常規使用 BZDs']],
       ['SIM0001', 'ad5', -2, '16:00', ['入院護理衛教', '術前護理衛教']],
       ['SIM0001', 'sd1', -1, '06:00', ['澄清液體禁食兩小時']], ['SIM0001', 'sd2', -1, '07:55', ['劃刀前 60 分鐘內投予']],
       ['SIM0001', 'sd4', -1, '07:30', ['PONV 風險／用藥評估']],
