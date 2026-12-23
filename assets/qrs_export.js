@@ -110,7 +110,10 @@
     D205: '併發症紀錄-未執行原因'
   };
   var T_KEYS = ['ID', 'NAME', 'BIRTHDAY'];
-  for (var i = 1; i <= 205; i++) { var k = 'D' + ('00' + i).slice(-3); if (k === 'D048') T_KEYS.push('D048-1'); T_KEYS.push(k); }
+  /* D206～D217：健保署範例檔有、格式說明（1151110）與操作手冊都沒有定義。coco 2026-12-23 決定要輸出；
+     因意義不明，不照抄範例的 1／0，一律輸出空字串，匯出畫面提示需人工確認。 */
+  var UNDEF = []; for (var u = 206; u <= 217; u++) UNDEF.push('D' + u);
+  for (var i = 1; i <= 217; i++) { var k = 'D' + ('00' + i).slice(-3); if (k === 'D048') T_KEYS.push('D048-1'); T_KEYS.push(k); }
 
   function treatment(c) {
     var o = new Out({ label: function (k) { return T_LABEL[k] || ''; } }), p = c.prof, L = c.last;
@@ -235,6 +238,7 @@
       }
       if (los === '') o.err('D191', '住院天數未填'); else if (!/^\d+$/.test(los) || +los > 100) o.err('D191', '需為 0～100'); else o.set('D191', los);
     }
+    UNDEF.forEach(function (k) { o.set(k, ''); });
     cx(o, L, 'dc6', 'D193', 'D194', ['D195', 'D196', 'D197', 'D198', 'D199', 'D200', 'D201', 'D202'], 'D203', 'D204', 'D205', '住院中術後併發症', '無住院中併發症');
     var out = {}; T_KEYS.forEach(function (k) { out[k] = o.d[k] == null ? EMPTY : o.d[k]; });
     return { data: out, errs: o.errs, warns: o.warns };
@@ -346,6 +350,8 @@
       var sum = el('p', { class: 'qrs-sum' }, '共 ' + rows.length + ' 位：可匯出 ' + ok.length + ' 位，有缺漏 ' + bad.length + ' 位（有缺漏的病人不會放進檔案，補齊後再匯出）。');
       box.appendChild(sum);
       var nm = el('p', { class: 'hint' }); box.appendChild(nm);
+      if (kind === 'tkr') box.appendChild(el('p', { class: 'qrs-undef' }, '⚠ D206～D217 共 12 欄：健保署範例檔有、格式說明沒有定義，目前一律輸出空白（""），' +
+        '未填任何執行紀錄。上傳前請向健保署確認這 12 欄的意義，必要時在 VPN 上人工補填。'));
       var msg = el('p', { class: 'err' }); box.appendChild(msg);
       function fname() { return (kind === 'tkr' ? 'TKR_' : 'TKR_TRACE_') + hosp.value.trim() + '_' + mon.value.trim() + '_' + seq.value.trim() + '.json'; }
       function upd() { nm.textContent = '檔名：' + fname(); }
